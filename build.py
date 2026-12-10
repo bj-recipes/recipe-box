@@ -1,6 +1,7 @@
 """Build the Recipe Box site from recipes/*.json.
 
-Each recipe spec uses the pestle-recipe-import shape, plus "added" (YYYY-MM-DD) and "by".
+Each recipe spec uses the pestle-recipe-import shape, plus "added" (YYYY-MM-DD) and optional
+"image": a repo path such as "images/<slug>.jpg" (the user's own photo of the dish).
 Outputs, at the repo root:
   <KEY>/index.html                 list of all recipes
   <KEY>/feed.xml                   RSS feed for Pestle's "Add New Feed"
@@ -9,7 +10,7 @@ Outputs, at the repo root:
 The repo root has only a blank page and robots.txt, so the site is reachable only by its link.
 Run: python3 build.py
 """
-import glob, html, json, os, re, subprocess, sys
+import glob, html, json, os, re, shutil, subprocess, sys
 from datetime import datetime, timezone
 from email.utils import format_datetime
 
@@ -71,6 +72,7 @@ def jsonld(r, url):
     for k, f in (("prepTime", "prep"), ("cookTime", "cook"), ("totalTime", "total")):
         if r.get(f): d[k] = f"PT{int(r[f])}M"
     if r.get("source"): d["isBasedOn"] = r["source"]
+    if r.get("_img"): d["image"] = [r["_img"]]
     return json.dumps(d, ensure_ascii=False, indent=1).replace("</", "<\\/")
 
 CSS = """
@@ -96,10 +98,14 @@ ul,ol{padding-left:1.4em;margin:6px 0}li{margin:6px 0}ol li::marker{color:var(--
 .list a{display:block;padding:16px 0;color:inherit;text-decoration:none}
 .list .n{font-size:22px;font-weight:700;line-height:1.2}.list a:hover .n{color:var(--acc)}
 .list .d{color:var(--mut);font-size:15px;margin:4px 0 8px}
+.hero{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin:0 0 18px;background:var(--chip)}
+.list a{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.thumb{width:84px;height:84px;object-fit:cover;background:var(--chip)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.meta span{white-space:nowrap}
 """
 
-def page(title, body, head=""):
+def page(title, body, head="", image=None):
+    if image: head = f'<meta property="og:image" content="{html.escape(image)}">\n' + head
     return (f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<meta name="robots" content="noindex,nofollow">'
@@ -113,7 +119,9 @@ def recipe_page(r, url, pestle_name):
     if r.get("servings"): facts.append(("Servings", r["servings"]))
     for lab, f in (("Prep", "prep"), ("Cook", "cook"), ("Total", "total")):
         if r.get(f): facts.append((lab, hm(r[f])))
-    b = [f'<a class="back" href="{SITE}/">← Recipe Box</a>', f'<h1>{e(r["title"])}</h1>']
+    b = [f'<a class="back" href="{SITE}/">← Recipe Box</a>']
+    if r.get("_img"): b.append(f'<img class="hero" src="{e(r["_img"])}" alt="{e(r["title"])}">')
+    b.append(f'<h1>{e(r["title"])}</h1>')
     if r.get("description"): b.append(f'<p class="lede">{e(r["description"])}</p>')
     if facts: b.append('<div class="facts">' + "".join(f'<div><b>{e(k)}</b>{e(str(v))}</div>' for k, v in facts) + '</div>')
     tags = r.get("category", []) + r.get("cuisine", []) + r.get("keywords", [])
@@ -132,7 +140,7 @@ def recipe_page(r, url, pestle_name):
     if r.get("added"): foot.append(f'Added {e(r["added"])}')
     foot.append(f'<a href="{e(pestle_name)}" download>Pestle file for the Mac app</a>')
     b.append('<p class="small">' + " · ".join(foot) + "</p>")
-    return page(r["title"], "\n".join(b), f'<script type="application/ld+json">\n{jsonld(r, url)}\n</script>\n')
+    return page(r["title"], "\n".join(b), f'<script type="application/ld+json">\n{jsonld(r, url)}\n</script>\n', r.get("_img"))
 
 def main():
     os.chdir(HERE)
@@ -146,6 +154,19 @@ def main():
         d = f"{KEY}/r/{r['_slug']}"
         os.makedirs(d, exist_ok=True)
         url = f"{SITE}/r/{r['_slug']}/"
+        r["_img"] = None
+        if r.get("image"):
+            src = r["image"]
+            ext = ".jpg"
+            try:   # shrink phone photos: longest side 1600 px, JPEG
+                from PIL import Image, ImageOps
+                im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+                im.thumbnail((1600, 1600))
+                im.save(f"{d}/photo.jpg", quality=85)
+            except ImportError:
+                ext = os.path.splitext(src)[1].lower() or ".jpg"
+                shutil.copyfile(src, f"{d}/photo{ext}")
+            r["_img"] = f"{SITE}/r/{r['_slug']}/photo{ext}"
         pname = re.sub(r"[^A-Za-z0-9 ]+", "", r["title"]).strip() + ".pestle"
         open(f"{d}/index.html", "w", encoding="utf-8").write(recipe_page(r, url, pname))
         spec = {k: v for k, v in r.items() if not k.startswith("_")}
@@ -157,12 +178,13 @@ def main():
     e = html.escape
     newest = sorted(recs, key=lambda r: (r.get("added", ""), r["title"]), reverse=True)
     rows = "".join(
-        f'<li><a href="{SITE}/r/{r["_slug"]}/"><div class="n">{e(r["title"])}</div>'
+        f'<li><a href="{SITE}/r/{r["_slug"]}/"><div><div class="n">{e(r["title"])}</div>'
         f'<div class="d">{e(r.get("description", ""))}</div><div class="meta">'
         + (f'<span>{e(hm(r["total"]))} total</span>' if r.get("total") else "")
         + (f'<span>Serves {e(str(r["servings"]))}</span>' if r.get("servings") else "")
         + "".join(f'<span class="tag">{e(t)}</span>' for t in r.get("category", []) + r.get("cuisine", []))
-        + "</div></a></li>" for r in sorted(recs, key=lambda r: r["title"].lower()))
+        + "</div></div>" + (f'<img class="thumb" src="{e(r["_img"])}" alt="">' if r.get("_img") else "")
+        + "</a></li>" for r in sorted(recs, key=lambda r: r["title"].lower()))
     body = (f'<h1>{TITLE}</h1><p class="lede">{e(DESC)}. In Pestle, add <b>{SITE}/feed.xml</b> as a feed, '
             f'or open a recipe and share it to Pestle.</p>'
             f'<p class="small">{len(recs)} recipe{"s" if len(recs) != 1 else ""}</p><ul class="list">{rows}</ul>')
@@ -177,6 +199,7 @@ def main():
         f"<guid isPermaLink=\"true\">{SITE}/r/{r['_slug']}/</guid><pubDate>{rfc(r.get('added', ''))}</pubDate>"
         f"<description>{e(r.get('description', ''))}</description>"
         + "".join(f"<category>{e(t)}</category>" for t in r.get("category", []))
+        + (f'<enclosure url="{e(r["_img"])}" type="image/{"png" if r["_img"].endswith(".png") else "jpeg"}" length="0"/>' if r.get("_img") else "")
         + "</item>\n" for r in newest)
     last = rfc(newest[0].get("added", "")) if newest else format_datetime(datetime.now(timezone.utc))
     feed = (f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n'
