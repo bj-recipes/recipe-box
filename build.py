@@ -160,6 +160,11 @@ def main():
             ext = ".jpg"
             try:   # shrink phone photos: longest side 1600 px, JPEG
                 from PIL import Image, ImageOps
+                try:   # iPhone photos are HEIC
+                    from pillow_heif import register_heif_opener
+                    register_heif_opener()
+                except ImportError:
+                    pass
                 im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
                 im.thumbnail((1600, 1600))
                 im.save(f"{d}/photo.jpg", quality=85)
