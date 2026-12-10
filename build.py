@@ -1,7 +1,8 @@
 """Build the Recipe Box site from recipes/*.json.
 
 Each recipe spec uses the pestle-recipe-import shape, plus "added" (YYYY-MM-DD) and optional
-"image": a repo path such as "images/<slug>.jpg" (the user's own photo of the dish).
+"image": a repo path such as "images/<slug>.jpg" (the dish photo), and "photo_credit" when the
+photo comes from the source (shown under the photo, linked to the source if it is a URL).
 Outputs, at the repo root:
   <KEY>/index.html                 list of all recipes
   <KEY>/feed.xml                   RSS feed for Pestle's "Add New Feed"
@@ -99,6 +100,7 @@ ul,ol{padding-left:1.4em;margin:6px 0}li{margin:6px 0}ol li::marker{color:var(--
 .list .n{font-size:22px;font-weight:700;line-height:1.2}.list a:hover .n{color:var(--acc)}
 .list .d{color:var(--mut);font-size:15px;margin:4px 0 8px}
 .hero{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin:0 0 18px;background:var(--chip)}
+.credit{font-size:13px;color:var(--mut);margin:-12px 0 18px}
 .list a{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
 .thumb{width:84px;height:84px;object-fit:cover;background:var(--chip)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.meta span{white-space:nowrap}
@@ -122,7 +124,12 @@ def recipe_page(r, url, pestle_name):
     for lab, f in (("Prep", "prep"), ("Cook", "cook"), ("Total", "total")):
         if r.get(f): facts.append((lab, hm(r[f])))
     b = [f'<a class="back" href="{SITE}/">← Recipe Box</a>']
-    if r.get("_img"): b.append(f'<img class="hero" src="{e(r["_img"])}" alt="{e(r["title"])}">')
+    if r.get("_img"):
+        b.append(f'<img class="hero" src="{e(r["_img"])}" alt="{e(r["title"])}">')
+        if r.get("photo_credit"):
+            cr, src = e(r["photo_credit"]), r.get("source", "")
+            if src.startswith("http"): cr = f'<a href="{e(src)}">{cr}</a>'
+            b.append(f'<p class="credit">Photo: {cr}</p>')
     b.append(f'<h1>{e(r["title"])}</h1>')
     if r.get("description"): b.append(f'<p class="lede">{e(r["description"])}</p>')
     if facts: b.append('<div class="facts">' + "".join(f'<div><b>{e(k)}</b>{e(str(v))}</div>' for k, v in facts) + '</div>')

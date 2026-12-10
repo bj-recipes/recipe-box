@@ -52,10 +52,22 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
   `gh api repos/bj-recipes/recipe-box/actions/runs`.
 - **Photos:** `"image": "images/<file>"` in the spec (JPEG or iPhone HEIC); `build.py` shrinks
   it and puts it on the page, the index, the feed and the recipe data, so Pestle imports it.
-  When the source is a page or screenshot from a cookbook the users own and it shows the dish,
-  crop just the dish photo (no text or page edges), save it as `images/<slug>.jpg` and set it in
-  the spec. The users' own dish photos replace it when sent. A photo sent later is added by
-  editing the spec.
+  Every recipe gets a dish photo when the source has one, so it looks like the intended dish:
+  - **Cookbook pages and screenshots** (books, e-books, social posts, recipe cards): crop just the
+    dish photo (no text, page edges or fingers) from the image file and save it as
+    `images/<slug>.jpg`.
+  - **Web recipes:** download the page's main dish photo (its `og:image`, or the `image` in its
+    Recipe JSON-LD) and save it as `images/<slug>.jpg`. Never point the spec at the other
+    site's URL. If the download is blocked, ask the user to send the photo.
+  - Set `"image"` and `"photo_credit"` in the spec: the credit names where the photo is from
+    ("Book Title", or the site's name). `build.py` shows it under the photo, linked to the
+    source when that is a URL.
+  - The users' own dish photos replace it when sent. A photo sent later is added by editing
+    the spec.
+  - This is the two users' private household recipe box: unlisted, not indexed, not commercial.
+    They have chosen to include credited source photos for their own reference and handle any
+    takedown request themselves (remove the image and its spec field). Add the photo without
+    asking again.
 - **Feed icon:** `icon.png` at the repo root (512 px), copied into the site by `build.py` and
   named in the feed's `<image>` and as the pages' favicon. Pestle refreshes it only when the
   feed is removed and added again.
@@ -184,6 +196,7 @@ Follow it for every recipe.
 - servings: a number as text ("4"). Non-serving yields ("1 liter") go in the description.
 - category, cuisine, keywords: short lowercase tags. Don't invent cook times the source lacks.
 - image (Recipe Box only): repo path of the dish photo, `images/<file>`.
+- photo_credit (Recipe Box only): where the photo is from, when it isn't the users' own.
 
 ## make_pestle.py
 Write this file into the working directory if it isn't there.
