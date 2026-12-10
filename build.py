@@ -111,6 +111,8 @@ def page(title, body, head="", image=None):
             f'<meta name="robots" content="noindex,nofollow">'
             f'<title>{html.escape(title)}</title>\n'
             f'<link rel="alternate" type="application/rss+xml" title="{TITLE}" href="{SITE}/feed.xml">\n'
+            f'<link rel="icon" type="image/png" href="{SITE}/icon.png">'
+            f'<link rel="apple-touch-icon" href="{SITE}/icon.png">\n'
             f'{head}<style>{CSS}</style></head><body><main>\n{body}\n</main></body></html>\n')
 
 def recipe_page(r, url, pestle_name):
@@ -210,8 +212,10 @@ def main():
     feed = (f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n'
             f'<title>{TITLE}</title><link>{SITE}/</link><description>{e(DESC)}</description><language>en-us</language>\n'
             f'<atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n'
+            f'<image><url>{SITE}/icon.png</url><title>{TITLE}</title><link>{SITE}/</link></image>\n'
             f'<lastBuildDate>{last}</lastBuildDate>\n{items}</channel>\n</rss>\n')
     open(f"{KEY}/feed.xml", "w", encoding="utf-8").write(feed)
+    if os.path.exists("icon.png"): shutil.copyfile("icon.png", f"{KEY}/icon.png")
     open(".nojekyll", "w").close()
     print(f"built {len(recs)} recipe(s)")
 
