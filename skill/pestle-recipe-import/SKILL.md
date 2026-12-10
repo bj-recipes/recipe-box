@@ -52,9 +52,10 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
   `gh api repos/bj-recipes/recipe-box/actions/runs`.
 - **Photos:** `"image": "images/<file>"` in the spec (JPEG or iPhone HEIC); `build.py` shrinks
   it and puts it on the page, the index, the feed and the recipe data, so Pestle imports it.
-  Use the users' own photos of dishes they made. Don't publish photos taken from cookbooks,
-  restaurants or websites yourself; the users can upload one to `images/` themselves if they
-  choose. A photo sent later is added by editing the spec.
+  When the source is a page or screenshot from a cookbook the users own and it shows the dish,
+  crop just the dish photo (no text or page edges), save it as `images/<slug>.jpg` and set it in
+  the spec. The users' own dish photos replace it when sent. A photo sent later is added by
+  editing the spec.
 - **Feed icon:** `icon.png` at the repo root (512 px), copied into the site by `build.py` and
   named in the feed's `<image>` and as the pages' favicon. Pestle refreshes it only when the
   feed is removed and added again.
