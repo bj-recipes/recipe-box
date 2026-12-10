@@ -3,6 +3,7 @@
 Each recipe spec uses the pestle-recipe-import shape, plus "added" (YYYY-MM-DD) and optional
 "image": a repo path such as "images/<slug>.jpg" (the dish photo), and "photo_credit" when the
 photo comes from the source (shown under the photo, linked to the source if it is a URL).
+Optional "plan_ahead": list of waits to start early, shown in a box under the description.
 Outputs, at the repo root:
   <KEY>/index.html                 list of all recipes
   <KEY>/feed.xml                   RSS feed for Pestle's "Add New Feed"
@@ -100,6 +101,9 @@ ul,ol{padding-left:1.4em;margin:6px 0}li{margin:6px 0}ol li::marker{color:var(--
 .list .n{font-size:22px;font-weight:700;line-height:1.2}.list a:hover .n{color:var(--acc)}
 .list .d{color:var(--mut);font-size:15px;margin:4px 0 8px}
 .hero{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin:0 0 18px;background:var(--chip)}
+.plan{border-left:4px solid var(--acc);background:var(--chip);padding:12px 16px 10px;margin:0 0 20px}
+.plan b{display:block;color:var(--acc);font-size:15px;letter-spacing:.02em;text-transform:uppercase}
+.plan ul{margin:4px 0 0}.plan li{margin:4px 0}
 .credit{font-size:13px;color:var(--mut);margin:-12px 0 18px}
 .list a{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
 .thumb{width:84px;height:84px;object-fit:cover;background:var(--chip)}
@@ -132,6 +136,9 @@ def recipe_page(r, url, pestle_name):
             b.append(f'<p class="credit">Photo: {cr}</p>')
     b.append(f'<h1>{e(r["title"])}</h1>')
     if r.get("description"): b.append(f'<p class="lede">{e(r["description"])}</p>')
+    if r.get("plan_ahead"):
+        b.append('<div class="plan"><b>Plan ahead</b><ul>'
+                 + "".join(f"<li>{e(p)}</li>" for p in r["plan_ahead"]) + "</ul></div>")
     if facts: b.append('<div class="facts">' + "".join(f'<div><b>{e(k)}</b>{e(str(v))}</div>' for k, v in facts) + '</div>')
     tags = r.get("category", []) + r.get("cuisine", []) + r.get("keywords", [])
     if tags: b.append('<div class="tags">' + "".join(f'<span class="tag">{e(t)}</span>' for t in tags) + '</div>')
@@ -142,7 +149,10 @@ def recipe_page(r, url, pestle_name):
     b.append("<h2>Instructions</h2>")
     for s in sections(r):
         b.append(f'<h3>{e(s["name"])}</h3><ol>' + "".join(f"<li>{e(t)}</li>" for t in s["steps"]) + "</ol>")
-    notes = [n.lstrip("* ").strip() for n in r.get("notes", "").split("\n") if n.strip()]
+    note_text = r.get("notes", "")
+    if note_text.startswith("Plan ahead:"):   # shown in the box above; keep the rest
+        note_text = note_text.split("\n\n", 1)[1] if "\n\n" in note_text else ""
+    notes = [n.lstrip("* ").strip() for n in note_text.split("\n") if n.strip()]
     if notes: b.append('<h2>Notes</h2><ul class="notes">' + "".join(f"<li>{e(n)}</li>" for n in notes) + "</ul>")
     foot = []
     if r.get("source"): foot.append(f'Source: {e(r["source"])}')

@@ -1,4 +1,4 @@
-import json, re, sys, uuid, time
+import json, re, sys, uuid, time, calendar
 
 POSTER = "aH1waEbSiseao2VFHzar0t4Ru7f2"   # user's Pestle posterId, from one of their exports
 DEVICE = "CEB6B752-3243-475F-B083-9D2C1095A55A"   # postDeviceUUID from the same export
@@ -45,12 +45,17 @@ def matches(text):
             out.append({"quantityMatch": {"_0": {"quantity": q, "range": qr}}})
     return out
 
-def uid():
-    return str(uuid.uuid4()).upper()
+ID_NS = uuid.UUID("6f1d2c3e-8a4b-5c6d-9e0f-1a2b3c4d5e6f")   # fixed namespace for stable ids
 
-def ingredient(line):
+def uid(*parts):   # same recipe text -> same id, so rebuilding unchanged recipes changes nothing
+    return str(uuid.uuid5(ID_NS, "|".join(str(p) for p in parts))).upper()
+
+def slug(r):
+    return re.sub(r"[^a-z0-9]+", "-", r["title"].lower()).strip("-")
+
+def ingredient(line, key):
     text, name = line if isinstance(line, list) else (line, line)
-    out = {"id": uid(), "scale": 1, "name": name, "matches": [] if text.endswith(":") else matches(text),
+    out = {"id": uid(key, text), "scale": 1, "name": name, "matches": [] if text.endswith(":") else matches(text),
            "text": text, "displayPlain": False, "processed": True}
     if text.endswith(":"): del out["name"]   # group headers carry no name in Pestle's export
     return out
@@ -64,17 +69,17 @@ def title(header, r):
     return f"{header} ({minutes} ± {margin(minutes)} min)" if minutes else header
 
 def sections(r):
-    out, cur = [], None
-    for s in r["steps"]:
+    out, cur, k = [], None, slug(r)
+    for n, s in enumerate(r["steps"]):
         if s.rstrip().endswith(":"):
-            cur = {"@type": 0, "id": uid(), "name": title(s.rstrip()[:-1].strip(), r),
+            cur = {"@type": 0, "id": uid(k, "section", n, s), "name": title(s.rstrip()[:-1].strip(), r),
                    "processed": True, "itemListElement": []}
             out.append(cur)
             continue
         if cur is None:
-            cur = {"@type": 0, "id": uid(), "name": "Steps", "processed": True, "itemListElement": []}
+            cur = {"@type": 0, "id": uid(k, "section", "Steps"), "name": "Steps", "processed": True, "itemListElement": []}
             out.append(cur)
-        cur["itemListElement"].append({"@type": STEP_TYPE, "id": uid(), "text": s,
+        cur["itemListElement"].append({"@type": STEP_TYPE, "id": uid(k, "step", n, s), "text": s,
                                        "processed": False, "itemListElement": []})
     out = [sec for sec in out if sec["itemListElement"]]
     if len(out) > 1:   # multi-section recipes in Pestle's export: steps @type 2, sections unprocessed
@@ -83,17 +88,24 @@ def sections(r):
             for st in sec["itemListElement"]: st["@type"] = 2
     return out
 
+def added(r):   # Pestle date from the spec's "added" (YYYY-MM-DD), so rebuilds keep it
+    try: return calendar.timegm(time.strptime(r["added"], "%Y-%m-%d")) + 12 * 3600 - APPLE_EPOCH
+    except (KeyError, ValueError): return time.time() - APPLE_EPOCH
+
 def recipe(r):
-    now = time.time() - APPLE_EPOCH
+    now, k = added(r), slug(r)
     note = r.get("notes", "").strip()
+    plan = r.get("plan_ahead") or []
+    if plan and not note.startswith("Plan ahead:"):
+        note = "Plan ahead:\n" + "\n".join("* " + p for p in plan) + ("\n\n" + note if note else "")
     if r.get("source"):
         note = (note + "\n\n" if note else "") + "Source: " + r["source"]
-    out = {"@type": "Recipe", "id": uid(), "name": r["title"],
+    out = {"@type": "Recipe", "id": uid(k), "name": r["title"],
            "description": r.get("description", ""), "note": note,
            "recipeCategory": r.get("category", []), "recipeCuisine": r.get("cuisine", []),
            "keywords": r.get("keywords", []), "image": [], "imageUploaded": False,
            "userCreated": True, "dateAdded": now, "dateModified": now,
-           "recipeIngredient": [ingredient(l) for l in r["ingredients"]],
+           "recipeIngredient": [ingredient(l, f"{k}|ingredient|{n}") for n, l in enumerate(r["ingredients"])],
            "recipeInstructions": sections(r)}
     if POSTER: out["posterId"] = POSTER
     out["postDeviceUUID"] = DEVICE or None   # Pestle exports always carry this key

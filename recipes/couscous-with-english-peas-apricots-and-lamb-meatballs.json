@@ -2,7 +2,12 @@
  "image": "images/couscous-with-english-peas-apricots-and-lamb-meatballs.jpg",
  "photo_credit": "Six Seasons: A New Way with Vegetables",
  "title": "Couscous with English Peas, Apricots, and Lamb Meatballs",
- "description": "Baked cumin-mint lamb meatballs over a lemony couscous salad with fresh peas, vinegar-plumped apricots and almonds, with a garlicky yogurt-scallion sauce.",
+ "description": "Start 30 minutes ahead: soak the apricots and scallions and make the yogurt sauce. Baked cumin-mint lamb meatballs over a lemony couscous salad with fresh peas, vinegar-plumped apricots and almonds, with a garlicky yogurt-scallion sauce.",
+ "plan_ahead": [
+  "Soak the apricots in the vinegar and warm water, at least 30 minutes.",
+  "Soak the sliced scallions in ice water, 20 minutes.",
+  "Make the yogurt sauce; it needs to stand at least 30 minutes."
+ ],
  "servings": "4",
  "prep": 50,
  "cook": 10,
@@ -67,7 +72,7 @@
   "Serve:",
   "Divide the couscous among 4 large shallow bowls. Top each with 4 meatballs and a drizzle of yogurt sauce, and pass more sauce at the table."
  ],
- "notes": "* Prep time estimated (source gave none). Includes shelling the peas and shaping the meatballs.\n* Couscous water and salt come from the book's basic fine-couscous method (boiling water cup for cup, 1/2 tsp kosher salt per cup). For Israeli or pearl couscous, boil it like pasta in well-salted water and drain; fregola is a good substitute.\n* If the peas taste starchy, blanch them in boiling salted water for about 1 minute. Very fresh, young peas need no cooking.\n* Make ahead: the night before, prep the vegetables, herbs and apricots and cook the couscous and meatballs. At dinner, bring the couscous to room temperature, toss in the add-ins, and reheat the meatballs covered in a low oven.\n* Toasted almonds: the book points to a separate toasting method, not included here.",
+ "notes": "Plan ahead:\n* Soak the apricots in the vinegar and warm water, at least 30 minutes.\n* Soak the sliced scallions in ice water, 20 minutes.\n* Make the yogurt sauce; it needs to stand at least 30 minutes.\n\n* Prep time estimated (source gave none). Includes shelling the peas and shaping the meatballs.\n* Couscous water and salt come from the book's basic fine-couscous method (boiling water cup for cup, 1/2 tsp kosher salt per cup). For Israeli or pearl couscous, boil it like pasta in well-salted water and drain; fregola is a good substitute.\n* If the peas taste starchy, blanch them in boiling salted water for about 1 minute. Very fresh, young peas need no cooking.\n* Make ahead: the night before, prep the vegetables, herbs and apricots and cook the couscous and meatballs. At dinner, bring the couscous to room temperature, toss in the add-ins, and reheat the meatballs covered in a low oven.\n* Toasted almonds: the book points to a separate toasting method, not included here.",
  "source": "Six Seasons: A New Way with Vegetables",
  "category": ["dinner"],
  "cuisine": ["mediterranean"],

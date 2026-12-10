@@ -84,7 +84,8 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
 ```json
 {
   "title": "Lamb Meatballs with Couscous",
-  "description": "One line saying what the dish is.",
+  "description": "Start 30 minutes ahead: soak the apricots. One line saying what the dish is.",
+  "plan_ahead": ["Soak the apricots in the vinegar, at least 30 minutes."],
   "servings": "4",
   "prep": 45, "cook": 20, "total": 65,
   "ingredients": ["Meatballs:", ["1 lb ground lamb", "ground lamb"],
@@ -92,7 +93,7 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
                   ["2 fl oz olive oil", "olive oil"]],
   "steps": ["Food Prep:", "Mince the garlic.", "Cook:", "Meatballs: Heat the olive oil ...",
             "Serve:", "Spoon the couscous onto plates ..."],
-  "notes": "* Prep time estimated (source gave none).\n* Converted from cups: flour.",
+  "notes": "Plan ahead:\n* Soak the apricots in the vinegar, at least 30 minutes.\n\n* Prep time estimated (source gave none).\n* Converted from cups: flour.",
   "source": "Book Title, p. 169",
   "category": ["dinner"], "cuisine": ["moroccan"], "keywords": ["weeknight"]
 }
@@ -101,6 +102,8 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
 - A step line ending in `:` starts a section. Write the headers bare: the script adds the timing
   ("Food Prep (45 ± 10 min)", "Cook (20 ± 5 min)") from `prep` and `cook`.
 - `prep`, `cook`, `total` are whole minutes; `servings` is optional text.
+- `plan_ahead` (optional): one short line per wait or make-ahead task, saying what to start and
+  how long it takes (see Plan ahead).
 
 ## House style
 Follow it for every recipe.
@@ -184,14 +187,33 @@ Follow it for every recipe.
   3 garlic cloves 2 min, chop a bunch of herbs 2 min, trim and cut 1 1/2 lb chicken 6 min,
   measure each dry ingredient 1 min. Round up to 5 min.
 - cook: the source's stove/oven time.
-- total: start to table: prep + cook + any resting, chilling, rising or marinating. Count
-  overlap once (preheating runs during Food Prep).
+- prep is hands-on work only: waits never count in it.
+- total: start to table: prep + cook + every wait (resting, chilling, rising, soaking,
+  marinating, cooling). Count overlap once: preheating runs during Food Prep, and a wait that
+  runs while you do other work isn't added again.
 - Add a note bullet saying what you estimated: "* Prep time estimated (source gave none)." or
   "* Prep time estimated; the source said 10 min."
-- Long passive time (overnight marinating, chilling) also goes in the description.
+
+### Plan ahead
+Waits that must start before cooking are easy to miss in the steps, and prep time doesn't show
+them. Warn about them up front:
+- Every passive wait of 15 minutes or more that comes before serving goes in `plan_ahead`:
+  soaking, resting, marinating, chilling, rising, cooling to room temperature, bringing butter
+  or eggs to room temperature, thawing, and overnight or multi-day waits. One line each, saying
+  what to start and how long: "Soak the sliced scallions in ice water, 20 minutes."
+- Leave out waits during cooking that overlap with other work (a 5-minute sear, simmering while
+  you do something else).
+- Make the first sentence of `description` a callout using the longest lead time: "Start 30
+  minutes ahead: soak the apricots and scallions and make the yogurt sauce." For overnight or
+  multi-day waits: "Start the night before: ..." or "Start 2 days ahead: ...". Pestle has no
+  callout field, so the description is the only place every Pestle view shows it.
+- Start `notes` with a "Plan ahead:" line followed by the `plan_ahead` items as "* " bullets,
+  then a blank line before the other notes, so it's in Pestle's notes too. (make_pestle.py adds
+  this block itself if the notes lack it; the Recipe Box page shows it as a box instead.)
+- Waits of an hour or more also keep their own "Heads up" step (see Steps).
 
 ### Other fields
-- description: one line saying what the dish is.
+- description: one line saying what the dish is, after the Plan ahead callout if there is one.
 - notes: tips as short "* " bullets, one per line. The script adds "Source: ..." at the end.
 - source: "<Book title>, p. <N>" for books, or the URL for web recipes. Use what the material
   shows (a running header, a title, the URL) or what the user says. If there's no book title,
@@ -206,7 +228,7 @@ Follow it for every recipe.
 ## make_pestle.py
 Write this file into the working directory if it isn't there.
 ```python
-import json, re, sys, uuid, time
+import json, re, sys, uuid, time, calendar
 
 POSTER = "aH1waEbSiseao2VFHzar0t4Ru7f2"   # user's Pestle posterId, from one of their exports
 DEVICE = "CEB6B752-3243-475F-B083-9D2C1095A55A"   # postDeviceUUID from the same export
@@ -253,12 +275,17 @@ def matches(text):
             out.append({"quantityMatch": {"_0": {"quantity": q, "range": qr}}})
     return out
 
-def uid():
-    return str(uuid.uuid4()).upper()
+ID_NS = uuid.UUID("6f1d2c3e-8a4b-5c6d-9e0f-1a2b3c4d5e6f")   # fixed namespace for stable ids
 
-def ingredient(line):
+def uid(*parts):   # same recipe text -> same id, so rebuilding unchanged recipes changes nothing
+    return str(uuid.uuid5(ID_NS, "|".join(str(p) for p in parts))).upper()
+
+def slug(r):
+    return re.sub(r"[^a-z0-9]+", "-", r["title"].lower()).strip("-")
+
+def ingredient(line, key):
     text, name = line if isinstance(line, list) else (line, line)
-    out = {"id": uid(), "scale": 1, "name": name, "matches": [] if text.endswith(":") else matches(text),
+    out = {"id": uid(key, text), "scale": 1, "name": name, "matches": [] if text.endswith(":") else matches(text),
            "text": text, "displayPlain": False, "processed": True}
     if text.endswith(":"): del out["name"]   # group headers carry no name in Pestle's export
     return out
@@ -272,17 +299,17 @@ def title(header, r):
     return f"{header} ({minutes} ± {margin(minutes)} min)" if minutes else header
 
 def sections(r):
-    out, cur = [], None
-    for s in r["steps"]:
+    out, cur, k = [], None, slug(r)
+    for n, s in enumerate(r["steps"]):
         if s.rstrip().endswith(":"):
-            cur = {"@type": 0, "id": uid(), "name": title(s.rstrip()[:-1].strip(), r),
+            cur = {"@type": 0, "id": uid(k, "section", n, s), "name": title(s.rstrip()[:-1].strip(), r),
                    "processed": True, "itemListElement": []}
             out.append(cur)
             continue
         if cur is None:
-            cur = {"@type": 0, "id": uid(), "name": "Steps", "processed": True, "itemListElement": []}
+            cur = {"@type": 0, "id": uid(k, "section", "Steps"), "name": "Steps", "processed": True, "itemListElement": []}
             out.append(cur)
-        cur["itemListElement"].append({"@type": STEP_TYPE, "id": uid(), "text": s,
+        cur["itemListElement"].append({"@type": STEP_TYPE, "id": uid(k, "step", n, s), "text": s,
                                        "processed": False, "itemListElement": []})
     out = [sec for sec in out if sec["itemListElement"]]
     if len(out) > 1:   # multi-section recipes in Pestle's export: steps @type 2, sections unprocessed
@@ -291,17 +318,24 @@ def sections(r):
             for st in sec["itemListElement"]: st["@type"] = 2
     return out
 
+def added(r):   # Pestle date from the spec's "added" (YYYY-MM-DD), so rebuilds keep it
+    try: return calendar.timegm(time.strptime(r["added"], "%Y-%m-%d")) + 12 * 3600 - APPLE_EPOCH
+    except (KeyError, ValueError): return time.time() - APPLE_EPOCH
+
 def recipe(r):
-    now = time.time() - APPLE_EPOCH
+    now, k = added(r), slug(r)
     note = r.get("notes", "").strip()
+    plan = r.get("plan_ahead") or []
+    if plan and not note.startswith("Plan ahead:"):
+        note = "Plan ahead:\n" + "\n".join("* " + p for p in plan) + ("\n\n" + note if note else "")
     if r.get("source"):
         note = (note + "\n\n" if note else "") + "Source: " + r["source"]
-    out = {"@type": "Recipe", "id": uid(), "name": r["title"],
+    out = {"@type": "Recipe", "id": uid(k), "name": r["title"],
            "description": r.get("description", ""), "note": note,
            "recipeCategory": r.get("category", []), "recipeCuisine": r.get("cuisine", []),
            "keywords": r.get("keywords", []), "image": [], "imageUploaded": False,
            "userCreated": True, "dateAdded": now, "dateModified": now,
-           "recipeIngredient": [ingredient(l) for l in r["ingredients"]],
+           "recipeIngredient": [ingredient(l, f"{k}|ingredient|{n}") for n, l in enumerate(r["ingredients"])],
            "recipeInstructions": sections(r)}
     if POSTER: out["posterId"] = POSTER
     out["postDeviceUUID"] = DEVICE or None   # Pestle exports always carry this key

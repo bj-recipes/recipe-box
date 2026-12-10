@@ -1,7 +1,11 @@
 {
  "image": "images/A6942CF5-5952-44BC-8B4A-02F2280AE7FD.heic",
  "title": "Flour Tortillas",
- "description": "Soft homemade flour tortillas made in a stand mixer and cooked on a griddle; makes 10 to 12 6-inch tortillas.",
+ "description": "Start 1 hour ahead: the dough rests twice, 30 minutes each. Soft homemade flour tortillas made in a stand mixer and cooked on a griddle; makes 10 to 12 6-inch tortillas.",
+ "plan_ahead": [
+  "Let the mixed dough rest, covered, 30 minutes.",
+  "Let the shaped dough balls rest, covered, another 30 minutes."
+ ],
  "servings": "10",
  "prep": 20,
  "cook": 15,
@@ -47,7 +51,7 @@
   "Repeat with the remaining dough balls, stacking the tortillas as they finish and wrapping them in a clean kitchen towel or tortilla holder to trap the heat and steam.",
   "Serve warm."
  ],
- "notes": "* Prep time estimated (source gave none).\n* Cook time worked out from the source's per-tortilla times (about 1 1/2 minutes each, 10 tortillas).\n* Converted from cups: flour.\n* Shortening kept in cups (no standard weight in the house conversions).\n* Store-bought tortillas: heat them on the griddle for more color and char. Short on time, wrap 10 to 12 in an insulated tortilla warmer or two clean dish towels and microwave until warm, about 30 seconds.",
+ "notes": "Plan ahead:\n* Let the mixed dough rest, covered, 30 minutes.\n* Let the shaped dough balls rest, covered, another 30 minutes.\n\n* Prep time estimated (source gave none).\n* Cook time worked out from the source's per-tortilla times (about 1 1/2 minutes each, 10 tortillas).\n* Converted from cups: flour.\n* Shortening kept in cups (no standard weight in the house conversions).\n* Store-bought tortillas: heat them on the griddle for more color and char. Short on time, wrap 10 to 12 in an insulated tortilla warmer or two clean dish towels and microwave until warm, about 30 seconds.",
  "category": [
   "bread",
   "side"
