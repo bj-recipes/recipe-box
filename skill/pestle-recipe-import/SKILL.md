@@ -61,7 +61,8 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
     site's URL. If the download is blocked, ask the user to send the photo.
   - Set `"image"` and `"photo_credit"` in the spec: the credit names where the photo is from
     ("Book Title", or the site's name). `build.py` shows it under the photo, linked to the
-    source when that is a URL.
+    source when that is a URL. When the source is unknown, leave `photo_credit` out and still
+    add the photo.
   - The users' own dish photos replace it when sent. A photo sent later is added by editing
     the spec.
   - This is the two users' private household recipe box: unlisted, not indexed, not commercial.
@@ -192,7 +193,11 @@ Follow it for every recipe.
 ### Other fields
 - description: one line saying what the dish is.
 - notes: tips as short "* " bullets, one per line. The script adds "Source: ..." at the end.
-- source: "<Book title>, p. <N>" for books, or the URL for web recipes.
+- source: "<Book title>, p. <N>" for books, or the URL for web recipes. Use what the material
+  shows (a running header, a title, the URL) or what the user says. If there's no book title,
+  page or source at all, don't ask and don't hold the recipe back: leave `source` out, add the
+  note "* Source unknown.", and publish it with its photo as usual. Missing source details are
+  never a reason to ask; only unreadable amounts are.
 - servings: a number as text ("4"). Non-serving yields ("1 liter") go in the description.
 - category, cuisine, keywords: short lowercase tags. Don't invent cook times the source lacks.
 - image (Recipe Box only): repo path of the dish photo, `images/<file>`.
