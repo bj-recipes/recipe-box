@@ -91,6 +91,7 @@ h3{font-size:17px;color:var(--acc);margin:22px 0 6px}
 .facts div{padding:8px 0;border-bottom:1px solid var(--rule)}.facts b{display:block;font-size:13px;color:var(--mut);font-weight:600}
 ul,ol{padding-left:1.4em;margin:6px 0}li{margin:6px 0}ol li::marker{color:var(--acc);font-weight:700}
 .notes{color:var(--mut);font-size:16px}
+.note-head{margin:14px 0 2px}
 .tag{background:var(--chip);padding:2px 8px;font-size:14px;white-space:nowrap}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .back{font-size:15px;display:inline-block;margin-bottom:20px}
@@ -149,11 +150,25 @@ def recipe_page(r, url, pestle_name):
     b.append("<h2>Instructions</h2>")
     for s in sections(r):
         b.append(f'<h3>{e(s["name"])}</h3><ol>' + "".join(f"<li>{e(t)}</li>" for t in s["steps"]) + "</ol>")
-    note_text = r.get("notes", "")
-    if note_text.startswith("Plan ahead:"):   # shown in the box above; keep the rest
-        note_text = note_text.split("\n\n", 1)[1] if "\n\n" in note_text else ""
-    notes = [n.lstrip("* ").strip() for n in note_text.split("\n") if n.strip()]
-    if notes: b.append('<h2>Notes</h2><ul class="notes">' + "".join(f"<li>{e(n)}</li>" for n in notes) + "</ul>")
+    # Notes, with the Plan ahead block first, marked up like the WP Recipe Maker and Tasty Recipes
+    # plugins: recipe apps (Pestle included) read notes from that markup, not from the JSON-LD,
+    # which has no notes field.
+    note_text = r.get("notes", "").strip()
+    plan = r.get("plan_ahead") or []
+    if plan and not note_text.startswith("Plan ahead:"):
+        note_text = "Plan ahead:\n" + "\n".join("* " + x for x in plan) + ("\n\n" + note_text if note_text else "")
+    blocks = [blk for blk in note_text.split("\n\n") if blk.strip()]
+    if blocks:
+        parts = []
+        for blk in blocks:
+            lines = [ln.strip() for ln in blk.split("\n") if ln.strip()]
+            head = lines[0] if lines and not lines[0].startswith("*") else None
+            items = [ln.lstrip("* ").strip() for ln in (lines[1:] if head else lines)]
+            if head: parts.append(f'<p class="note-head"><strong>{e(head)}</strong></p>')
+            if items: parts.append('<ul class="notes">' + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>")
+        b.append('<div class="wprm-recipe-notes-container tasty-recipes-notes">'
+                 '<h2 class="wprm-recipe-header wprm-recipe-notes-header">Notes</h2>'
+                 '<div class="wprm-recipe-notes tasty-recipes-notes-body">' + "".join(parts) + "</div></div>")
     foot = []
     if r.get("source"): foot.append(f'Source: {e(r["source"])}')
     if r.get("added"): foot.append(f'Added {e(r["added"])}')
