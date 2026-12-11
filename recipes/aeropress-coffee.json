@@ -1,0 +1,46 @@
+{
+ "title": "AeroPress Coffee",
+ "description": "One mug of coffee made the standard upright AeroPress way, with no dilution and no inverted method.",
+ "servings": "1",
+ "prep": 5,
+ "cook": 2,
+ "total": 7,
+ "ingredients": [
+  [
+   "3 tbsp whole bean coffee",
+   "whole bean coffee"
+  ],
+  [
+   "7 1/2 fl oz water, just off the boil",
+   "water"
+  ],
+  [
+   "1 AeroPress paper filter",
+   "AeroPress paper filter"
+  ]
+ ],
+ "steps": [
+  "Food Prep:",
+  "Boil the water.",
+  "Grind the coffee fine, about the texture of table salt: finer than drip, coarser than espresso.",
+  "Drop the filter into the cap and screw it onto the chamber. Rinse the chamber and filter with hot water, dump the water and leave the filter in place.",
+  "Cook:",
+  "Let the boiled water sit 45 to 60 seconds.",
+  "Add the ground coffee to the chamber and shake gently to level it. Set the AeroPress on the mug.",
+  "Start a timer and pour the water up to the 3 mark on the chamber. Stir once, gently, to wet all the grounds.",
+  "Seat the plunger until the rubber seals the top. At 45 seconds, press down slow and steady and stop when you hear air hiss.",
+  "Drink it straight, without topping it off with hot water. Compost the filter and puck."
+ ],
+ "notes": "* Prep time estimated (source gave none).\n* Sightglass calls the 3 mark about 220 grams of water; worth confirming once on a scale.\n* The AeroPress scoop holds about 11 to 12 g depending on grind and scooping, so tablespoons are the steadier measure. A level tablespoon of medium-fine coffee is roughly 5 to 7 g.\n* A tablespoon of coffee is loose either way: grind and scoop pressure swing it by about 30%. If the cup tastes different morning to morning, that's why.\n* Don't let it sit on the mug unpressed: water drips through the filter the whole time. If you need to wait, seat the plunger half an inch in to seal it.\n* Dial in: too strong, use 2 1/2 tbsp; too weak, 3 1/2 tbsp. Sour or thin, grind finer. Bitter, let the water rest longer and press slower.",
+ "source": "https://sightglasscoffee.com/pages/sightglass-brewing-guides-aeropress",
+ "category": [
+  "drinks"
+ ],
+ "cuisine": [],
+ "keywords": [
+  "coffee",
+  "aeropress",
+  "morning"
+ ],
+ "added": "2026-12-10"
+}

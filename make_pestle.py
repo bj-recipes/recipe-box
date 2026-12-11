@@ -24,14 +24,23 @@ def value(m):
     if g[5]: return float(g[5]) + FRAC.get(g[6], 0)
     return FRAC[g[7]]
 
+RANGE = re.compile(r"\s*(?:to|-|–)\s*")
+
 def matches(text):
-    out = []
+    out, skip = [], -1
     for m in NUM.finditer(text):
+        if m.start() < skip:
+            continue
         if m.start() > 0 and (text[m.start()-1].isalnum() or text[m.start()-1] in "/."):
             continue
-        q = value(m)
+        q, num = value(m), m.group(0).rstrip()
+        r = RANGE.match(text, m.start() + len(num))   # "3 to 4 lb", "2-3 cloves": one quantity at the
+        m2 = NUM.match(text, r.end()) if r else None   # midpoint over the whole span, as Pestle does
+        if m2:
+            q = (q + value(m2)) / 2
+            num = text[m.start():m2.start()] + m2.group(0).rstrip()
+            skip = m.start() + len(num)
         q = int(q) if q == int(q) else q   # full precision, as Pestle stores it
-        num = m.group(0).rstrip()
         qr = [u16(text[:m.start()]), u16(num)]
         rest, um = text[m.start() + len(num):], None
         for pat, unit in UNITS:

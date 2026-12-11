@@ -257,14 +257,23 @@ def value(m):
     if g[5]: return float(g[5]) + FRAC.get(g[6], 0)
     return FRAC[g[7]]
 
+RANGE = re.compile(r"\s*(?:to|-|–)\s*")
+
 def matches(text):
-    out = []
+    out, skip = [], -1
     for m in NUM.finditer(text):
+        if m.start() < skip:
+            continue
         if m.start() > 0 and (text[m.start()-1].isalnum() or text[m.start()-1] in "/."):
             continue
-        q = value(m)
+        q, num = value(m), m.group(0).rstrip()
+        r = RANGE.match(text, m.start() + len(num))   # "3 to 4 lb", "2-3 cloves": one quantity at the
+        m2 = NUM.match(text, r.end()) if r else None   # midpoint over the whole span, as Pestle does
+        if m2:
+            q = (q + value(m2)) / 2
+            num = text[m.start():m2.start()] + m2.group(0).rstrip()
+            skip = m.start() + len(num)
         q = int(q) if q == int(q) else q   # full precision, as Pestle stores it
-        num = m.group(0).rstrip()
         qr = [u16(text[:m.start()]), u16(num)]
         rest, um = text[m.start() + len(num):], None
         for pat, unit in UNITS:
@@ -384,7 +393,9 @@ if __name__ == "__main__":
   Pestle Mac app.
 - Each ingredient keeps the raw `text`. `matches` marks quantities and units as `[start, length]`
   ranges into that text. A mixed number ("1 1/2") is one quantity (1.5) over its whole span.
-  A number with a unit is always marked; a bare number only at the start of the line.
+  A number with a unit is always marked; a bare number only at the start of the line. A range
+  ("3 to 4 lb", "2-3 cloves") is one quantity at its midpoint over the whole span, as Pestle
+  stores it.
 - Unit names Pestle stores: `cup, tbsp, tsp, fl oz, oz, lb, g, mL, clove, stick`. Quarts get a
   quantity with no unit.
 - Instructions are sections (`@type` 0) holding steps. Pestle shows section names when there

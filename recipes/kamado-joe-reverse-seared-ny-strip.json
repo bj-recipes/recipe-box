@@ -1,0 +1,55 @@
+{
+ "title": "Kamado Joe Reverse Seared NY Strip",
+ "description": "Start 30 minutes ahead: light the kamado and let it settle at 375°F. Reverse-seared New York strips on a Kamado Joe in one two-zone Divide & Conquer setup, run by a ThermoWorks Billows on the RFX Gateway with RFX MEAT probes in the steaks. No hardware changes mid-cook.",
+ "plan_ahead": [
+  "Light the kamado and let it stabilize at 375°F, 15 to 30 minutes."
+ ],
+ "prep": 15,
+ "cook": 50,
+ "total": 100,
+ "ingredients": [
+  [
+   "New York strip steaks",
+   "New York strip steaks"
+  ],
+  [
+   "Salt",
+   "salt"
+  ]
+ ],
+ "steps": [
+  "Food Prep:",
+  "Salt the steaks and let them sit while you set up the grill.",
+  "Grill: Clean the old ash out of the bottom so air can flow. Fill the firebox with lump charcoal and light it in one spot, on the side that will be the direct side.",
+  "On the lower tier of the Divide & Conquer rack, put a deflector on one half (the indirect side) and a grate on the other half, close to the coals (the sear grate). Put the second grate on the upper tier above the deflector.",
+  "Billows: Mount it on the bottom vent with the kamado plate and close the vent door. Open the top vent about an eighth. Power it with the 12V adapter. Clip the Gateway's air probe to the indirect grate and plug it into the Gateway's probe port. Run the cables away from the sides of the grill.",
+  "Cook:",
+  "Preheat: Set the Billows to 375°F and let the fire stabilize for 15 to 30 minutes. Let it climb slowly; if it creeps past 375°F, close the top vent a little, since a kamado is slow to cool back down.",
+  "Indirect: Put the steaks on the indirect side with an RFX MEAT probe in the center of each and set the high alarm to 110°F. Expect roughly 30 to 45 minutes, depending on thickness.",
+  "Rotate: At about 85 to 90°F, burp the lid and turn each steak 180° so the edge that faced the coals faces away. Flipping is optional. Leave the probes in and open the lid as little as possible.",
+  "Ramp up: When the 110°F alarm goes off, open the top vent fully and raise the Billows set temperature so the coals flare.",
+  "Sear: When the steaks reach 115 to 120°F, burp the lid and move them to the sear grate. Flip every 45 to 60 seconds and pull at 125 to 128°F for medium-rare.",
+  "Serve:",
+  "Rest the steaks 5 minutes.",
+  "Shut down: Close both vents and unplug the Billows. The leftover lump can be reused next cook."
+ ],
+ "notes": "Plan ahead:\n* Light the kamado and let it stabilize at 375°F, 15 to 30 minutes.\n\n* Times estimated from the source's ranges; cook time depends a lot on steak thickness, so go by the probes, not the clock.\n* Gear: full-size Kamado Joe with the Divide & Conquer rack and 2 half-moon deflectors, lump charcoal, ThermoWorks Billows with the kamado mounting plate and its 12V adapter (the Gateway's 5V adapter can't run it), RFX Gateway with its Pro-Series air probe, RFX MEAT probes.\n* The Billows won't run unless the air probe is plugged into the Gateway's probe port.\n* In fan mode the Gateway fixes the high and low alarms at 25°F either side of the set temperature. You can't change them, so expect alarms when you ramp up for the sear.\n* Always burp the lid (crack it an inch for a few seconds) before opening a hot kamado, to avoid flashback.\n* For more edge-to-edge pink, run the indirect side at 225 to 275°F instead of 375°F. It takes longer, so go by the probes.\n* Pull temperatures (they rise only a few degrees resting after a reverse sear): rare 118 to 120°F, medium-rare 125 to 128°F, medium 133 to 135°F.",
+ "source": "Claude chat, Kamado Joe steak night (Nov 1, 2026)",
+ "category": [
+  "dinner",
+  "grilling"
+ ],
+ "cuisine": [
+  "american"
+ ],
+ "keywords": [
+  "kamado joe",
+  "reverse sear",
+  "steak",
+  "new york strip",
+  "thermoworks billows",
+  "rfx",
+  "two-zone"
+ ],
+ "added": "2026-12-10"
+}
