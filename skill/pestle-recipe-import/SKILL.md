@@ -209,7 +209,10 @@ them. Warn about them up front:
   callout field, so the description is the only place every Pestle view shows it.
 - Start `notes` with a "Plan ahead:" line followed by the `plan_ahead` items as "* " bullets,
   then a blank line before the other notes, so it's in Pestle's notes too. (make_pestle.py adds
-  this block itself if the notes lack it; the Recipe Box page shows it as a box instead.)
+  this block itself if the notes lack it. The Recipe Box page shows it as a box under the
+  description and again at the top of the page's Notes, which `build.py` marks up like the WP
+  Recipe Maker and Tasty Recipes plugins: Pestle reads a web recipe's notes from that markup,
+  not from the JSON-LD, which has no notes field.)
 - Waits of an hour or more also keep their own "Heads up" step (see Steps).
 
 ### Other fields
