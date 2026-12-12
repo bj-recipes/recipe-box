@@ -1,4 +1,6 @@
 {
+ "image": "images/gingersnap-cookies.jpg",
+ "photo_credit": "Alton Brown",
  "title": "Gingersnap Cookies",
  "description": "Start 1 hour ahead: the melted butter cools and the dough logs chill before baking. Crisp slice-and-bake gingersnaps spiced with ground ginger, chopped sushi ginger, cardamom and cloves; makes 28 cookies.",
  "plan_ahead": [
@@ -11,18 +13,54 @@
  "cook": 28,
  "total": 130,
  "ingredients": [
-  ["5 oz (1 1/4 sticks) unsalted butter", "unsalted butter"],
-  ["1/4 cup sushi ginger (pickled ginger)", "sushi ginger"],
-  ["8 1/2 oz all-purpose flour", "all-purpose flour"],
-  ["1/4 tsp baking soda", "baking soda"],
-  ["1 tsp baking powder", "baking powder"],
-  ["1 tbsp plus 1 tsp ground ginger", "ground ginger"],
-  ["1 tsp ground cardamom", "ground cardamom"],
-  ["1/2 tsp ground cloves", "ground cloves"],
-  ["1/2 tsp kosher salt", "kosher salt"],
-  ["7 3/4 oz granulated sugar", "granulated sugar"],
-  ["1 large egg", "egg"],
-  ["2 fl oz molasses", "molasses"]
+  [
+   "5 oz (1 1/4 sticks) unsalted butter",
+   "unsalted butter"
+  ],
+  [
+   "1/4 cup sushi ginger (pickled ginger)",
+   "sushi ginger"
+  ],
+  [
+   "8 1/2 oz all-purpose flour",
+   "all-purpose flour"
+  ],
+  [
+   "1/4 tsp baking soda",
+   "baking soda"
+  ],
+  [
+   "1 tsp baking powder",
+   "baking powder"
+  ],
+  [
+   "1 tbsp plus 1 tsp ground ginger",
+   "ground ginger"
+  ],
+  [
+   "1 tsp ground cardamom",
+   "ground cardamom"
+  ],
+  [
+   "1/2 tsp ground cloves",
+   "ground cloves"
+  ],
+  [
+   "1/2 tsp kosher salt",
+   "kosher salt"
+  ],
+  [
+   "7 3/4 oz granulated sugar",
+   "granulated sugar"
+  ],
+  [
+   "1 large egg",
+   "egg"
+  ],
+  [
+   "2 fl oz molasses",
+   "molasses"
+  ]
  ],
  "steps": [
   "Food Prep:",
@@ -43,8 +81,17 @@
  ],
  "notes": "Plan ahead:\n* Cool the melted butter to 95 to 105°F, 20 to 25 minutes.\n* Refrigerate the shaped dough logs, at least 30 minutes.\n* Cool the baked cookies on a rack, 30 minutes.\n\n* Prep time estimated; the source said 30 min active.\n* Cook time is two 14-minute bakes, one log per pan.\n* Total estimated for both logs baked and cooled; the source said 1 hr 14 min.\n* Converted from cups: flour, sugar. Converted from tablespoons: butter (10 tbsp). Molasses (1/4 cup) as fl oz.\n* For even logs, the source weighs each half of the dough at about 395 g (14 oz).\n* Each log makes about 14 cookies.",
  "source": "https://altonbrown.com/recipes/gingersnap-cookies/",
- "category": ["dessert", "cookies"],
- "cuisine": ["american"],
- "keywords": ["gingersnaps", "slice and bake", "holiday baking"],
+ "category": [
+  "dessert",
+  "cookies"
+ ],
+ "cuisine": [
+  "american"
+ ],
+ "keywords": [
+  "gingersnaps",
+  "slice and bake",
+  "holiday baking"
+ ],
  "added": "2026-12-12"
 }
