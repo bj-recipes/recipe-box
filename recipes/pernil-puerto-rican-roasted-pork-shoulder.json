@@ -1,0 +1,50 @@
+{
+ "image": "images/pernil-puerto-rican-roasted-pork-shoulder.jpg",
+ "photo_credit": "Cooking con Omi",
+ "title": "Pernil (Puerto Rican Roasted Pork Shoulder)",
+ "description": "Start the night before: the pork marinates at least 4 hours (overnight is best), then roasts 4 to 6 hours. Slow-roasted garlic-achiote pork shoulder with crackling skin (cuerito).",
+ "plan_ahead": [
+  "Marinate the pork in the fridge, at least 4 hours, preferably overnight.",
+  "Rest the roasted pernil before carving, about 20 minutes."
+ ],
+ "servings": "10",
+ "prep": 35,
+ "cook": 325,
+ "total": 620,
+ "ingredients": [
+  "Marinade:",
+  ["3 to 4 limes", "limes"],
+  ["8 to 10 cloves garlic", "garlic"],
+  ["2 fl oz achiote oil", "achiote oil"],
+  ["1 tbsp Mi Sofrito Fresquecito (sofrito)", "sofrito"],
+  ["1 tbsp dried oregano", "dried oregano"],
+  ["1 tsp kosher salt", "kosher salt"],
+  ["1 tsp freshly ground black pepper", "black pepper"],
+  ["1 tbsp adobo", "adobo"],
+  ["1 tsp ground cumin", "cumin"],
+  "Pork:",
+  ["10 to 11 lb bone-in, skin-on pork picnic shoulder", "pork picnic shoulder"]
+ ],
+ "steps": [
+  "Food Prep:",
+  "Juice the limes.",
+  "Mash the garlic in a pilón (mortar and pestle).",
+  "Marinade: In a medium bowl, mix the lime juice, garlic, achiote oil, sofrito, oregano, salt, pepper, adobo and cumin into a paste.",
+  "Score the skin in a shallow crosshatch with a sharp knife, keeping the fat cap whole. Loosen the fat cap from most of the meat, leaving it attached around the edges.",
+  "Cut deep X-shaped slits all over the meat, then rub the marinade generously into the slits and under the fat cap.",
+  "Marinate: Cover and refrigerate the pork for at least 4 hours, preferably overnight.",
+  "Cook:",
+  "Heat the oven to 300°F.",
+  "Pat the skin dry with paper towels. Set the pork skin-side up in a roasting pan and tent it with aluminum foil.",
+  "Roast until the meat reaches at least 145°F inside and pulls apart easily, 4 to 6 hours.",
+  "Crisp: Remove the foil, raise the oven to 450°F and roast until the skin is golden brown and crisp, 20 to 30 minutes.",
+  "Serve:",
+  "Rest the pernil for about 20 minutes, then carve."
+ ],
+ "notes": "Plan ahead:\n* Marinate the pork in the fridge, at least 4 hours, preferably overnight.\n* Rest the roasted pernil before carving, about 20 minutes.\n\n* Prep time estimated; the source listed 4 hours, which includes marinating.\n* Cook time is the middle of the source's ranges: roast 4 to 6 hours, then crisp 20 to 30 minutes (about 4 hr 20 min to 6 hr 30 min in all).\n* Total estimated with the 4-hour minimum marinade; add more for an overnight marinade.\n* Converted from cups: achiote oil (as fl oz).\n* Serves 10 to 11.\n* Pat the skin dry right before roasting for the crispiest cuerito.\n* Serve with arroz con gandules, ensalada de papas or guineos en escabeche.",
+ "source": "https://cookingconomi.com/blogs/recipes/pernil-puerto-rican-roasted-pork-shoulder",
+ "category": ["dinner"],
+ "cuisine": ["puerto rican"],
+ "keywords": ["pork", "holiday", "christmas", "roast", "make-ahead"],
+ "added": "2026-12-12"
+}
