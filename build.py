@@ -16,6 +16,9 @@ import glob, html, json, os, re, shutil, subprocess, sys
 from datetime import datetime, timezone
 from email.utils import format_datetime
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from make_pestle import note_blocks   # notes are written the same way on the page and in the .pestle file
+
 KEY = "oh8otrqpsp3n"   # unlisted path: the site lives only here
 SITE = f"https://bj-recipes.github.io/recipe-box/{KEY}"
 TITLE = "Recipe Box"
@@ -90,7 +93,7 @@ h3{font-size:17px;color:var(--acc);margin:22px 0 6px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;border-top:1px solid var(--rule);margin:0 0 8px}
 .facts div{padding:8px 0;border-bottom:1px solid var(--rule)}.facts b{display:block;font-size:13px;color:var(--mut);font-weight:600}
 ul,ol{padding-left:1.4em;margin:6px 0}li{margin:6px 0}ol li::marker{color:var(--acc);font-weight:700}
-.notes{color:var(--mut);font-size:16px}
+.notes{color:var(--mut);font-size:16px}.notes p{margin:0 0 10px}
 .note-head{margin:14px 0 2px}
 .tag{background:var(--chip);padding:2px 8px;font-size:14px;white-space:nowrap}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
@@ -110,6 +113,16 @@ ul,ol{padding-left:1.4em;margin:6px 0}li{margin:6px 0}ol li::marker{color:var(--
 .thumb{width:84px;height:84px;object-fit:cover;background:var(--chip)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.meta span{white-space:nowrap}
 """
+
+NOTES_STYLE = "p"   # how note paragraphs are marked up; see notes_html
+
+def notes_html(paras, style=None):
+    style = style or NOTES_STYLE
+    if style == "br":     # one block, paragraphs split by blank lines
+        return "<p>" + "<br><br>".join(paras) + "</p>"
+    if style == "span":   # WP Recipe Maker's own layout: block spans with a blank one between
+        return '<span style="display:block"></span>'.join(f'<span style="display:block">{p}</span>' for p in paras)
+    return "\n".join(f"<p>{p}</p>" for p in paras)   # "p": one <p> per note
 
 def page(title, body, head="", image=None):
     if image: head = f'<meta property="og:image" content="{html.escape(image)}">\n' + head
@@ -143,34 +156,35 @@ def recipe_page(r, url, pestle_name):
     if facts: b.append('<div class="facts">' + "".join(f'<div><b>{e(k)}</b>{e(str(v))}</div>' for k, v in facts) + '</div>')
     tags = r.get("category", []) + r.get("cuisine", []) + r.get("keywords", [])
     if tags: b.append('<div class="tags">' + "".join(f'<span class="tag">{e(t)}</span>' for t in tags) + '</div>')
-    b.append("<h2>Ingredients</h2>")
+    # Ingredients, marked up like the WP Recipe Maker and Tasty Recipes plugins so recipe apps
+    # (Pestle included) pick up the group headers, which the JSON-LD has no field for.
+    b.append('<div class="wprm-recipe-ingredients-container tasty-recipes-ingredients">'
+             '<h2 class="wprm-recipe-header">Ingredients</h2><div class="tasty-recipes-ingredients-body">')
     for g in groups(r):
-        if g["name"]: b.append(f'<h3>{e(g["name"])}</h3>')
-        b.append("<ul>" + "".join(f"<li>{e(i)}</li>" for i in g["items"]) + "</ul>")
+        b.append('<div class="wprm-recipe-ingredient-group">')
+        if g["name"]: b.append(f'<h3 class="wprm-recipe-group-name wprm-recipe-ingredient-group-name">{e(g["name"])}</h3>')
+        b.append('<ul class="wprm-recipe-ingredients">' + "".join(
+            f'<li class="wprm-recipe-ingredient"><span class="wprm-recipe-ingredient-name">{e(i)}</span></li>'
+            for i in g["items"]) + "</ul></div>")
+    b.append("</div></div>")
     b.append("<h2>Instructions</h2>")
     for s in sections(r):
         b.append(f'<h3>{e(s["name"])}</h3><ol>' + "".join(f"<li>{e(t)}</li>" for t in s["steps"]) + "</ol>")
-    # Notes, with the Plan ahead block first, marked up like the WP Recipe Maker and Tasty Recipes
-    # plugins: recipe apps (Pestle included) read notes from that markup, not from the JSON-LD,
-    # which has no notes field.
-    note_text = r.get("notes", "").strip()
-    plan = r.get("plan_ahead") or []
-    if plan and not note_text.startswith("Plan ahead:"):
-        note_text = "Plan ahead:\n" + "\n".join("* " + x for x in plan) + ("\n\n" + note_text if note_text else "")
-    blocks = [blk for blk in note_text.split("\n\n") if blk.strip()]
-    if blocks:
-        parts = []
-        for blk in blocks:
-            lines = [ln.strip() for ln in blk.split("\n") if ln.strip()]
-            head = lines[0] if lines and not lines[0].startswith("*") else None
-            items = [ln.lstrip("* ").strip() for ln in (lines[1:] if head else lines)]
-            if head: parts.append(f'<p class="note-head"><strong>{e(head)}</strong></p>')
-            if items: parts.append('<ul class="notes">' + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>")
+    # Notes: Plan ahead, tips, then Source, one note per paragraph with "• ", marked up like the
+    # WP Recipe Maker and Tasty Recipes plugins: Pestle reads a web recipe's notes from that markup,
+    # not from the JSON-LD, which has no notes field.
+    paras = []
+    for head, items in note_blocks(r):
+        if head:
+            h = e(head)
+            if head.startswith("Source: http"): h = f'Source: <a href="{e(r["source"])}">{e(r["source"])}</a>'
+            paras.append(f"<strong>{h}</strong>" if head == "Plan ahead:" else h)
+        paras += ["• " + e(x) for x in items]
+    if paras:
         b.append('<div class="wprm-recipe-notes-container tasty-recipes-notes">'
                  '<h2 class="wprm-recipe-header wprm-recipe-notes-header">Notes</h2>'
-                 '<div class="wprm-recipe-notes tasty-recipes-notes-body">' + "".join(parts) + "</div></div>")
+                 '<div class="wprm-recipe-notes tasty-recipes-notes-body notes">' + notes_html(paras) + "</div></div>")
     foot = []
-    if r.get("source"): foot.append(f'Source: {e(r["source"])}')
     if r.get("added"): foot.append(f'Added {e(r["added"])}')
     foot.append(f'<a href="{e(pestle_name)}" download>Pestle file for the Mac app</a>')
     b.append('<p class="small">' + " · ".join(foot) + "</p>")

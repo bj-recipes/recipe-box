@@ -101,14 +101,31 @@ def added(r):   # Pestle date from the spec's "added" (YYYY-MM-DD), so rebuilds 
     try: return calendar.timegm(time.strptime(r["added"], "%Y-%m-%d")) + 12 * 3600 - APPLE_EPOCH
     except (KeyError, ValueError): return time.time() - APPLE_EPOCH
 
+def note_blocks(r):
+    """Notes as (heading, [items]) blocks: Plan ahead, the tips, then Source. Shared with build.py."""
+    tips, plan = [], r.get("plan_ahead") or []
+    for blk in r.get("notes", "").strip().split("\n\n"):
+        lines = [ln.strip() for ln in blk.split("\n") if ln.strip()]
+        if lines and lines[0].rstrip(":").lower() == "plan ahead":   # old specs repeat plan_ahead here
+            plan = plan or [ln.lstrip("*•- ").strip() for ln in lines[1:]]
+            continue
+        tips += [ln.lstrip("*•- ").strip() for ln in lines]
+    out = []
+    if plan: out.append(("Plan ahead:", plan))
+    if tips: out.append((None, tips))
+    if r.get("source"): out.append(("Source: " + r["source"], []))
+    return out
+
+def note_text(r):   # one note per paragraph, "• " bullets, Source last
+    paras = []
+    for head, items in note_blocks(r):
+        if head: paras.append(head)
+        paras += ["• " + i for i in items]
+    return "\n\n".join(paras)
+
 def recipe(r):
     now, k = added(r), slug(r)
-    note = r.get("notes", "").strip()
-    plan = r.get("plan_ahead") or []
-    if plan and not note.startswith("Plan ahead:"):
-        note = "Plan ahead:\n" + "\n".join("* " + p for p in plan) + ("\n\n" + note if note else "")
-    if r.get("source"):
-        note = (note + "\n\n" if note else "") + "Source: " + r["source"]
+    note = note_text(r)
     out = {"@type": "Recipe", "id": uid(k), "name": r["title"],
            "description": r.get("description", ""), "note": note,
            "recipeCategory": r.get("category", []), "recipeCuisine": r.get("cuisine", []),
