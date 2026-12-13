@@ -8,9 +8,12 @@ description: "Turn recipe photos, cookbook pages, pasted text or links into Pest
 Turn each recipe into a spec in the house style below and publish it to the **Recipe Box**: a
 GitHub Pages site with one page per recipe and an RSS feed that Pestle follows. From any phone,
 anywhere, a recipe imports into Pestle in one tap (share its link to Pestle, or save it from
-the feed), and the Pestle Household shares it between the two cooks. Each recipe also gets
-a `.pestle` file for the Pestle Mac app. Pestle has no public spec; the .pestle format was worked
-out from real Pestle data.
+the feed), and the Pestle Household shares it between the two cooks.
+
+**The link is the main import path**: it is the only one that brings the photo, and the page is
+marked up so Pestle also picks up the ingredient groups and the notes. Each recipe also gets a
+`.pestle` file as a backup for the Pestle Mac app. Pestle has no public spec; the .pestle format
+and the page markup were worked out from real Pestle imports.
 
 ## One-time setup: the user's Pestle IDs
 Each exported recipe carries the account's `posterId` and a `postDeviceUUID`. Both are set in
@@ -24,14 +27,17 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
 2. **Write a spec JSON per recipe** in the house style (shape below).
 3. **Build and check:** `python3 -I make_pestle.py spec.json "out/<Recipe Name>.pestle"`
    (or run `build.py` in the Recipe Box repo, which does the same for every recipe).
-   The script prints each ingredient with the amounts and units it marked, then the step
-   sections. Check every quantity and unit lines up with its text, and that no amounts are
-   left in the steps, before sending.
+   The script prints each ingredient with the amounts and units it marked, the step sections,
+   then warnings. Fix every warning before publishing:
+   - `AMOUNT IN STEP`: move the amount to the ingredient list (see Steps).
+   - `UNIT?`: fl oz outside a drink, quarts that aren't whole, or metric anywhere (see Units).
+   - `LINK?`: a step word Pestle will link to an ingredient. If the step means that
+     ingredient, leave it; if not, reword (see Ingredient links).
 4. **Publish to the Recipe Box** (details below): add the spec (and photo, if any) to the repo,
    run `build.py`, commit and push. Reply with the recipe's link so the user can long-press it,
    tap Share, then Pestle. Send the `.pestle` file only if asked: it imports only in the
    **Pestle Mac app** (the iPhone app sends every opened file to its Paprika importer and fails
-   with "unable to open the Paprika file", even for Pestle's own exports).
+   with "unable to open the Paprika file", even for Pestle's own exports), and it has no photo.
 5. **Report** what you asked about, converted, estimated or left out.
 
 ## Recipe Box (GitHub Pages)
@@ -45,6 +51,15 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
   `python3 -I build.py` (needs Pillow and pillow-heif), check the recipe count it prints, then
   commit everything and `git -c push.negotiate=true push origin main`. Pages updates in a
   minute or two.
+- **What Pestle reads from a page:** title, description, times, servings, ingredients, steps
+  with their section names, and the photo come from the page's schema.org Recipe JSON-LD.
+  Ingredient group headers and notes have no JSON-LD field, so `build.py` also writes them in
+  the HTML markup of the WP Recipe Maker and Tasty Recipes plugins, which Pestle reads. Notes
+  use WP Recipe Maker's own layout: each paragraph in a `display:block` span, with an empty one
+  between (`NOTES_STYLE = "span"`); in a Dec 2026 test it was the layout that kept the bullets
+  and blank lines in Pestle. `build.py` and `make_pestle.py` share one notes builder
+  (`note_blocks`), so both import paths get the same notes. Don't change that markup without
+  re-testing an import on the phone.
 - **Auto-rebuild:** `.github/workflows/build.yml` runs `build.py` and commits the result whenever
   `recipes/`, `images/` or the scripts change, so the users can add or edit recipes and photos
   from the GitHub app. The repo uses SHA-256 objects: `actions/checkout` can't read it, so the
@@ -72,13 +87,14 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
 - **Feed icon:** `icon.png` at the repo root (512 px), copied into the site by `build.py` and
   named in the feed's `<image>` and as the pages' favicon. Pestle refreshes it only when the
   feed is removed and added again.
-- The repo keeps its own copy of `make_pestle.py`; when you change the script in this skill,
-  copy it into the repo too.
+- The repo keeps its own copy of `make_pestle.py` (which `build.py` imports) and of this skill
+  in `skill/`; when you change either, update both copies.
 - The site is public (only the path is secret): keep names and other personal details out of
   specs, notes, commit messages and the README unless the users put them there.
 - If a push is refused, the Claude GitHub App needs installing on the bj-recipes organization
   (github.com/apps/claude/installations/select_target); tell the user.
-- The old Claude-artifact "Recipe Box" index page is retired; don't update it.
+- A house-style change applies to every recipe: when the rules change, update the existing
+  specs too, not only new ones.
 
 ## Spec JSON shape
 ```json
@@ -90,10 +106,10 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
   "prep": 45, "cook": 20, "total": 65,
   "ingredients": ["Meatballs:", ["1 lb ground lamb", "ground lamb"],
                   ["1 1/2 tsp kosher salt", "kosher salt"], "Couscous:",
-                  ["2 fl oz olive oil", "olive oil"]],
+                  ["1/4 cup olive oil", "olive oil"]],
   "steps": ["Food Prep:", "Mince the garlic.", "Cook:", "Meatballs: Heat the olive oil ...",
             "Serve:", "Spoon the couscous onto plates ..."],
-  "notes": "Plan ahead:\n* Soak the apricots in the vinegar, at least 30 minutes.\n\n* Prep time estimated (source gave none).\n* Converted from cups: flour.",
+  "notes": "* Prep time estimated (source gave none).\n* Converted from grams: flour.",
   "source": "Book Title, p. 169",
   "category": ["dinner"], "cuisine": ["moroccan"], "keywords": ["weeknight"]
 }
@@ -104,52 +120,78 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
 - `prep`, `cook`, `total` are whole minutes; `servings` is optional text.
 - `plan_ahead` (optional): one short line per wait or make-ahead task, saying what to start and
   how long it takes (see Plan ahead).
+- `notes`: one `* ` line per note. Don't add the Plan ahead items or the source to `notes`;
+  the scripts add both.
 
 ## House style
 Follow it for every recipe.
 
 ### Source fidelity
-- Keep every amount, time, temperature and pan size from the source.
+- Keep every amount, time, temperature and pan size from the source. Only the units change
+  (see Units).
 - Keep the source's cook times. Always estimate prep time yourself (see Times), because most
   sources leave it out or understate it.
 
 ### Ingredients (one line each)
-- Keep the source's ingredients and quantities; only the units change (see Units).
+- Keep the source's ingredients and quantities.
 - Group with a header line that ends in a colon: "Sauce:".
-- Amount first, then the ingredient: "8 fl oz whole milk", "4 1/4 oz all-purpose flour".
+- Amount first, then the ingredient: "1 cup whole milk", "4 1/4 oz all-purpose flour".
 - Cans and packages as "1 (14-oz) can crushed tomatoes", not "One (...)".
 - If an amount appears only in the steps (often water), add it as an ingredient line.
 - Order the list to match the order of first use, within each group.
+- Keep a second amount the source gives in brackets: "6 cloves garlic, minced (about 2 tbsp)",
+  "2 medium onions, chopped (2 cups)".
+- Put qualifiers that a step word could collide with after a comma, so they aren't part of the
+  name Pestle links: "3 cups chicken broth, low-sodium" (steps say "medium-low").
 
-### Units (US only; no metric pairs: Pestle converts to metric itself)
-- Liquids, 2 fl oz (1/4 cup) and up: fl oz ("12 fl oz chicken stock"). Over 32 fl oz: quarts.
-- Dry goods measured in bulk (flour, sugar, pasta, rice, grains, nuts, chocolate, cheese,
-  butter, oats, cocoa): oz by weight. Whole and half pounds as lb ("1 lb spaghetti",
-  "1 1/2 lb"); otherwise oz ("20 oz"). Round to the nearest 1/4 oz, as fractions.
-- Under 1/4 cup, for anything: tbsp and tsp (spices, salt, leaveners, extracts, oil for a pan).
-- Keep cups for loose or chopped things where the amount is approximate: herbs, leafy greens,
-  diced vegetables, berries, ice. Keep counts for things bought by the piece: "1 medium onion",
-  "3 cloves garlic", "2 large eggs".
-- fl oz is volume, oz is weight. Never convert dry cups at 8 oz per cup.
-- Converting: from grams when the source gives them (28.35 g = 1 oz). From cups for dry goods,
-  use these weights per cup: all-purpose or bread flour 4 1/4 oz, granulated sugar 7 oz, packed
-  brown sugar 7 1/2 oz, confectioners' sugar 4 oz, chocolate chips 6 oz, chopped walnuts 4 oz,
-  rolled oats 3 1/8 oz, butter 8 oz (1 stick = 4 oz), long-grain rice 7 oz, cocoa 3 oz, sliced
-  almonds 3 oz. For anything not listed, keep the cup measure rather than guess.
-- When you converted from cups, add a note bullet naming those lines: "* Converted from cups:
-  flour, sugar."
-- Butter: "4 oz (1 stick) unsalted butter".
+### Units (US only; never metric; every amount in a unit Pestle's Scale or Convert handles)
+The cook thinks in cups, tablespoons and teaspoons. Weights are only for things that need
+precision.
+- **Default, liquid or dry: cups, tbsp, tsp.** "1/3 cup lemon juice", "1/2 cup tahini",
+  "1 cup rice", "3 cups grated cheddar". Thick, spoonable things (tahini, yogurt, sour cream,
+  peanut butter, cream cheese) the same. Under 1/4 cup: tbsp and tsp. An amount between cup
+  marks: "1/2 cup plus 2 tbsp", never "5 fl oz".
+- **oz by weight only for precision:** baking (bread, cakes, cookies, pastry, pancakes and
+  waffles, tortillas and flatbreads, pie and tart crusts, including a crust on a savory dish),
+  roux and gravy flour, and coffee. Weigh the flour, sugar, butter and other fats and bulk dry
+  goods there; whole and half pounds as lb ("1 lb"), otherwise oz ("20 oz"), to the nearest
+  1/4 oz as fractions. In those recipes, small amounts (leaveners, salt, spices, extracts) stay
+  in tsp and tbsp, and liquids stay in cups.
+- **Drinks and cocktails:** fl oz is fine (jiggers are marked in oz).
+- **Quarts** only for whole quarts of 2 or more: "2 quarts chicken broth", "3 quarts water".
+  Anything else stays in cups: "6 cups water", not "1 1/2 quarts".
+- **Bought by weight:** convert to cups where a cup measure is reliable: "8 oz cream cheese" →
+  "1 cup cream cheese", shredded cheese at 4 oz per cup ("3 cups grated cheddar (12 oz)").
+  Keep the weight for meat and fish ("3 lb chicken", "1 lb ground lamb"), whole produce bought
+  by the pound (potatoes, leeks, mushrooms, green beans, kale, spinach by the bag), long pasta
+  and boxes of mixed pasta shapes, and blocks like guava paste.
+- Butter outside baking: tbsp or cups with the stick count, "4 tbsp (1/2 stick) unsalted
+  butter", "1/2 cup (1 stick) butter". In baking, oz with the stick count: "4 oz (1 stick)".
+- Converting to weights (baking): from grams when the source gives them (28.35 g = 1 oz).
+  From cups, use these weights per cup: all-purpose or bread flour 4 1/4 oz, granulated sugar
+  7 oz, packed brown sugar 7 1/2 oz, confectioners' sugar 4 oz, chocolate chips 6 oz, chopped
+  walnuts 4 oz, rolled oats 3 1/8 oz, butter 8 oz (1 stick = 4 oz), cocoa 3 oz, sliced almonds
+  3 oz. For anything not listed, keep the cup measure rather than guess.
+- Converting to cups: from grams or oz, use the same table in reverse, plus: water, milk, broth
+  and other thin liquids 8 fl oz per cup, long-grain or medium-grain rice 7 oz, ricotta and
+  cream cheese 8 oz, shredded or grated cheese 4 oz, finely grated hard cheese (Parmesan,
+  Manchego) 2 oz. Round to the nearest common measure (1/4, 1/3, 1/2, 2/3, 3/4 cup, or
+  tbsp under 1/4 cup).
+- When you convert, add a note bullet naming those lines: "* Converted from grams: flour,
+  sugar." If rounding moved an amount noticeably, say so.
 - Fractions as "1 1/2" or "1/4" with a slash, never decimals or ½-style characters.
+- No metric anywhere: not in brackets, notes, descriptions or steps ("makes about 1 quart",
+  not "1 liter"). Temperatures in °F.
 
 ### Steps (one line each)
 - Rewrite them in your own words, short and clear. Keep every time and temperature.
 - No ingredient amounts in steps. Pestle's unit converter changes the ingredient list but not
   step text, so amounts in steps end up in different units from the list. Name the ingredient
   instead: "the olive oil", "the salt". If one ingredient is used in more than one place, give
-  it one ingredient line per use, in the right group ("2 fl oz olive oil" under Couscous,
+  it one ingredient line per use, in the right group ("1/4 cup olive oil" under Couscous,
   "1 tbsp olive oil" under Meatballs), and refer to it by group or role ("the sauce mint",
-  "the remaining oil"). Counts are fine ("shape 16 meatballs"), as are times, temperatures
-  and pan sizes.
+  "the remaining oil"). Counts are fine ("shape 16 meatballs", "the 2 jalapeños"), as are
+  times, temperatures and pan sizes.
 - Sections, always in this order: "Food Prep:" then "Cook:" then "Serve:" (leave out Serve if
   serving is one plain line; put it at the end of Cook instead).
 - **Food Prep** (always first) gets everything that can be done before the heat goes on, one
@@ -181,6 +223,22 @@ Follow it for every recipe.
   hours with decimals: "1.5 hours" (Pestle reads "1 1/2 hours" as 2).
 - Leave out headnote stories and anecdotes.
 
+### Ingredient links and timers in steps
+Pestle highlights words in steps: a word found in any ingredient's name links to that
+ingredient, and a number next to "seconds", "minutes" or "hours" becomes a timer. Write steps
+so every highlight is right:
+- Don't use a word from one ingredient's name for something else. "Vegetable mix" links to
+  vegetable oil, "medium-low" to low-sodium broth, "golden brown" to brown butter, "a heavy
+  knife" to heavy cream. Name the bowl or component after what's in it ("Chile mix:",
+  "Chiles:"), describe the knife or color another way, or move the ingredient's qualifier after
+  a comma in its line (see Ingredients). Section labels count too.
+- Shorthand that means the ingredient is fine and wanted: "the chicken", "the poblanos",
+  "the broth", "a few unmelted chips".
+- Counts of actions aren't durations: "pulse 10 to 12 times", not "10 to 12 one-second
+  pulses" (that becomes a 12-second timer). For a range of times Pestle times the higher one;
+  that's fine.
+- The build prints `LINK?` for words to check; it can't tell meaning, so judge each one.
+
 ### Times (whole minutes)
 - prep: your estimate of hands-on prep at an ordinary home pace: everything in Food Prep, plus
   hands-on work that isn't cooking (shaping, rolling). Rough guide: dice an onion 3 min, mince
@@ -207,29 +265,33 @@ them. Warn about them up front:
   minutes ahead: soak the apricots and scallions and make the yogurt sauce." For overnight or
   multi-day waits: "Start the night before: ..." or "Start 2 days ahead: ...". Pestle has no
   callout field, so the description is the only place every Pestle view shows it.
-- Start `notes` with a "Plan ahead:" line followed by the `plan_ahead` items as "* " bullets,
-  then a blank line before the other notes, so it's in Pestle's notes too. (make_pestle.py adds
-  this block itself if the notes lack it. The Recipe Box page shows it as a box under the
-  description and again at the top of the page's Notes, which `build.py` marks up like the WP
-  Recipe Maker and Tasty Recipes plugins: Pestle reads a web recipe's notes from that markup,
-  not from the JSON-LD, which has no notes field.)
+- The scripts put the `plan_ahead` items at the top of the notes under "Plan ahead:"; the page
+  also shows them as a box under the description. Don't repeat them in `notes`.
 - Waits of an hour or more also keep their own "Heads up" step (see Steps).
+
+### Notes
+- In the spec, one `* ` line per note: tips, substitutions, storage, what you estimated or
+  converted. Short, one idea each.
+- The scripts write them for Pestle as: "Plan ahead:" and its items (if any), then each note,
+  then "Source: ..." last, every item starting with "• " and a blank line between items. Both
+  the page and the .pestle file get exactly this.
 
 ### Other fields
 - description: one line saying what the dish is, after the Plan ahead callout if there is one.
-- notes: tips as short "* " bullets, one per line. The script adds "Source: ..." at the end.
 - source: "<Book title>, p. <N>" for books, or the URL for web recipes. Use what the material
   shows (a running header, a title, the URL) or what the user says. If there's no book title,
   page or source at all, don't ask and don't hold the recipe back: leave `source` out, add the
   note "* Source unknown.", and publish it with its photo as usual. Missing source details are
   never a reason to ask; only unreadable amounts are.
-- servings: a number as text ("4"). Non-serving yields ("1 liter") go in the description.
-- category, cuisine, keywords: short lowercase tags. Don't invent cook times the source lacks.
+- servings: a number as text ("4"). Non-serving yields ("1 quart") go in the description.
+- category, cuisine, keywords: short lowercase tags. Use "drinks" as the category for drinks
+  and cocktails (the unit check reads it). Don't invent cook times the source lacks.
 - image (Recipe Box only): repo path of the dish photo, `images/<file>`.
 - photo_credit (Recipe Box only): where the photo is from, when it isn't the users' own.
 
 ## make_pestle.py
-Write this file into the working directory if it isn't there.
+Write this file into the working directory if it isn't there. In the Recipe Box repo, use the
+repo's copy (`build.py` imports its notes builder).
 ```python
 import json, re, sys, uuid, time, calendar
 
@@ -334,14 +396,31 @@ def added(r):   # Pestle date from the spec's "added" (YYYY-MM-DD), so rebuilds 
     try: return calendar.timegm(time.strptime(r["added"], "%Y-%m-%d")) + 12 * 3600 - APPLE_EPOCH
     except (KeyError, ValueError): return time.time() - APPLE_EPOCH
 
+def note_blocks(r):
+    """Notes as (heading, [items]) blocks: Plan ahead, the tips, then Source. Shared with build.py."""
+    tips, plan = [], r.get("plan_ahead") or []
+    for blk in r.get("notes", "").strip().split("\n\n"):
+        lines = [ln.strip() for ln in blk.split("\n") if ln.strip()]
+        if lines and lines[0].rstrip(":").lower() == "plan ahead":   # old specs repeat plan_ahead here
+            plan = plan or [ln.lstrip("*•- ").strip() for ln in lines[1:]]
+            continue
+        tips += [ln.lstrip("*•- ").strip() for ln in lines]
+    out = []
+    if plan: out.append(("Plan ahead:", plan))
+    if tips: out.append((None, tips))
+    if r.get("source"): out.append(("Source: " + r["source"], []))
+    return out
+
+def note_text(r):   # one note per paragraph, "• " bullets, Source last
+    paras = []
+    for head, items in note_blocks(r):
+        if head: paras.append(head)
+        paras += ["• " + i for i in items]
+    return "\n\n".join(paras)
+
 def recipe(r):
     now, k = added(r), slug(r)
-    note = r.get("notes", "").strip()
-    plan = r.get("plan_ahead") or []
-    if plan and not note.startswith("Plan ahead:"):
-        note = "Plan ahead:\n" + "\n".join("* " + p for p in plan) + ("\n\n" + note if note else "")
-    if r.get("source"):
-        note = (note + "\n\n" if note else "") + "Source: " + r["source"]
+    note = note_text(r)
     out = {"@type": "Recipe", "id": uid(k), "name": r["title"],
            "description": r.get("description", ""), "note": note,
            "recipeCategory": r.get("category", []), "recipeCuisine": r.get("cuisine", []),
@@ -359,6 +438,61 @@ def recipe(r):
              "imageUploaded", "postDeviceUUID", "@type", "recipeInstructions", "dateAdded",
              "totalTime", "prepTime", "cookTime"]   # same order as Pestle's own export
     return {k: out[k] for k in order if k in out}
+
+STOP = set("the and or for with plus extra fresh ground large medium small whole dried minced chopped "
+           "finely sliced diced kosher sea fine about into from your any one two all few splash roughly lightly "
+           "packed warm cold cooking softened melted".split())
+
+def words(t):
+    return [w for w in re.split(r"[^a-zà-ÿ]+", t.lower()) if w]
+
+def stem(w):
+    return w[:-2] if w.endswith("es") and len(w) > 4 else w[:-1] if w.endswith("s") and len(w) > 3 else w
+
+GENERIC = set("chile chiles pepper peppers leaves leaf breasts breast thighs thigh legs drumsticks cheese beans "
+              "paste powder flakes seeds stalks stalk sprigs halves fillets steaks florets wedges zest juice "
+              "extract sauce stock broth shoulder loin roast chops bread water".split())
+
+def link_warnings(r):
+    """Step words Pestle may link to the wrong ingredient. Pestle links any step word found in an
+    ingredient's name, so a word that names an ingredient only as a modifier ("vegetable" in
+    vegetable oil, "low" in low-sodium broth, "juice" in lime juice) gets linked wherever a step
+    uses it for something else ("vegetable mix", "medium-low", "Juice the limes"). Flags such
+    words once per recipe; reword the step or the ingredient line if the use isn't that ingredient."""
+    key, mods = set(), {}
+    for i in r["ingredients"]:
+        if isinstance(i, str): continue
+        text = re.sub(r"\(.*?\)", "", i[0].split(",")[0])
+        text = re.sub(r"^[\d\s/.-]+(to [\d\s/.-]+)?", "", text)   # amount
+        text = re.sub(r"^(cups?|tbsp|tsp|fl oz|oz|lb|quarts?|cloves?|sticks?|pinch|cans?|packages?)\b\s*", "", text)
+        for n in {i[1], text}:
+            ws = [stem(w) for w in words(n) if w not in STOP and len(w) > 2]
+            if not ws: continue
+            key.add(ws[-1])
+            if len(ws) > 1 and ws[-1] in {stem(g) for g in GENERIC}: key.add(ws[-2])
+            for w in ws[:-1]: mods.setdefault(w, set()).add((" ".join(words(n)), ws[-1]))
+    out = {}
+    for n, s in enumerate(x for x in r["steps"] if not x.rstrip().endswith(":")):
+        raw = words(s); tw = [stem(w) for w in raw]
+        for k, w in enumerate(tw):
+            if w in mods and w not in key and not any(h in tw[k+1:k+3] for _, h in mods[w]):
+                out.setdefault(raw[k], (sorted(m for m, _ in mods[w]), []))[1].append(n + 1)
+    return [f'LINK? "{w}" from {", ".join(m)}: steps {", ".join(map(str, dict.fromkeys(st)))}'
+            for w, (m, st) in out.items()]
+
+DRINKS = {"drink", "drinks", "cocktail", "cocktails", "beverage", "beverages"}
+METRIC = re.compile(r"\b\d+(?:\.\d+)?\s?(?:g|grams?|kg|ml|mL|l|liters?|litres?|cm|mm)\b|°C|\bliters?\b|\blitres?\b")
+
+def unit_warnings(r):
+    """House-style unit checks: fl oz only in drinks, quarts only whole, no metric anywhere."""
+    out, drink = [], bool(DRINKS & {c.lower() for c in r.get("category", [])})
+    for i in r["ingredients"]:
+        t = i if isinstance(i, str) else i[0]
+        if re.search(r"\bfl\.? ?oz\b", t) and not drink: out.append(f"UNIT? fl oz outside a drink: {t}")
+        if re.search(r"\d+/\d+ quarts?\b|\bquarts? \(", t): out.append(f"UNIT? quarts that aren't whole: {t}")
+    for t in [r.get("description", ""), r.get("notes", "")] + r["steps"] + [i if isinstance(i, str) else i[0] for i in r["ingredients"]]:
+        if METRIC.search(t): out.append(f"UNIT? metric: {t[:70]}")
+    return out
 
 if __name__ == "__main__":
     src, dst = sys.argv[1], sys.argv[2]
@@ -382,6 +516,9 @@ if __name__ == "__main__":
         for st in sec["itemListElement"]:
             if amt.search(st["text"]):
                 print("AMOUNT IN STEP:", st["text"][:70])
+    spec = json.load(open(src))
+    for w in link_warnings(spec) + unit_warnings(spec):
+        print(w)
 ```
 
 ## Format facts
@@ -390,17 +527,18 @@ if __name__ == "__main__":
 - Every recipe carries a `postDeviceUUID` key (null when unknown). Group-header ingredients
   have no `name`. Fields are written in the same order as Pestle's export.
 - Confirmed working (Dec 2026): a Flour Tortillas file built by this script imported in the
-  Pestle Mac app.
+  Pestle Mac app; the White Chicken Chili file showed groups, sections and notes correctly.
 - Each ingredient keeps the raw `text`. `matches` marks quantities and units as `[start, length]`
   ranges into that text. A mixed number ("1 1/2") is one quantity (1.5) over its whole span.
   A number with a unit is always marked; a bare number only at the start of the line. A range
   ("3 to 4 lb", "2-3 cloves") is one quantity at its midpoint over the whole span, as Pestle
   stores it.
 - Unit names Pestle stores: `cup, tbsp, tsp, fl oz, oz, lb, g, mL, clove, stick`. Quarts get a
-  quantity with no unit.
+  quantity with no unit in the .pestle file (Pestle's own link import does read "quarts").
 - Instructions are sections (`@type` 0) holding steps. Pestle shows section names when there
   are two or more. Single-section recipes use step `@type` 1; multi-section ones use 2 with
   `processed: false` sections (the script handles this).
 - `prepTime`, `cookTime`, `totalTime` are ISO durations (`PT45M`); `recipeYield` is `"4.0"`.
+- The `note` field keeps line breaks: the notes come through as separate paragraphs.
 - If an import fails, first check it was done in the Mac app. Then ask for a screenshot,
   compare against a fresh export from the user's own Pestle, and adjust the script.

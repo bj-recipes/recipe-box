@@ -114,7 +114,7 @@ ul,ol{padding-left:1.4em;margin:6px 0}li{margin:6px 0}ol li::marker{color:var(--
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.meta span{white-space:nowrap}
 """
 
-NOTES_STYLE = "p"   # how note paragraphs are marked up; see notes_html
+NOTES_STYLE = "span"   # how note paragraphs are marked up; "span" tested best in Pestle (Dec 2026)
 
 def notes_html(paras, style=None):
     style = style or NOTES_STYLE
