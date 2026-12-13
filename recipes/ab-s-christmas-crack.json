@@ -11,16 +11,43 @@
  "total": 48,
  "ingredients": [
   "Snack mix:",
-  ["3 1/2 cups Cheerios", "Cheerios"],
-  ["3 cups Rice Chex", "Rice Chex"],
-  ["3 cups Corn Chex", "Corn Chex"],
-  ["2 1/4 cups plain M&M's", "plain M&M's"],
-  ["2 1/2 cups salted mixed nuts", "salted mixed nuts"],
-  ["2 cups small pretzels", "small pretzels"],
-  ["1/4 cup cocoa nibs", "cocoa nibs"],
+  [
+   "3 1/2 cups Cheerios",
+   "Cheerios"
+  ],
+  [
+   "3 cups Rice Chex",
+   "Rice Chex"
+  ],
+  [
+   "3 cups Corn Chex",
+   "Corn Chex"
+  ],
+  [
+   "2 1/4 cups plain M&M's",
+   "plain M&M's"
+  ],
+  [
+   "2 1/2 cups salted mixed nuts",
+   "salted mixed nuts"
+  ],
+  [
+   "2 cups small pretzels",
+   "small pretzels"
+  ],
+  [
+   "1/4 cup cocoa nibs",
+   "cocoa nibs"
+  ],
   "Coating:",
-  ["30 oz white chocolate chips or finely chopped white chocolate bars", "white chocolate"],
-  ["1/4 cup instant espresso powder (not ground espresso coffee)", "instant espresso powder"]
+  [
+   "5 cups white chocolate chips or finely chopped white chocolate bars",
+   "white chocolate"
+  ],
+  [
+   "1/4 cup instant espresso powder (not ground espresso coffee)",
+   "instant espresso powder"
+  ]
  ],
  "steps": [
   "Food Prep:",
@@ -35,10 +62,22 @@
   "Let it set for at least 30 minutes, then break it into pieces.",
   "Store in airtight containers."
  ],
- "notes": "Plan ahead:\n* Let the coated mix set on the paper, at least 30 minutes.\n\n* Prep time estimated; the source said 10 min active and 43 min total.\n* Cook time is the microwave melt, about five 30-second bursts with stirring (source gave no cook time).\n* Converted from cups: white chocolate (5 cups).\n* Cereals, M&M's, nuts, pretzels, cocoa nibs and espresso powder kept in cups (no reliable weight per cup).\n* Use instant espresso powder, not finely ground espresso coffee.\n* The source likes Ghirardelli white chocolate.",
+ "notes": "Plan ahead:\n* Let the coated mix set on the paper, at least 30 minutes.\n\n* Prep time estimated; the source said 10 min active and 43 min total.\n* Cook time is the microwave melt, about five 30-second bursts with stirring (source gave no cook time).\n* Use instant espresso powder, not finely ground espresso coffee.\n* The source likes Ghirardelli white chocolate.",
  "source": "https://altonbrown.com/recipes/abs-christmas-crack/",
- "category": ["snack", "dessert"],
- "cuisine": ["american"],
- "keywords": ["holiday", "christmas", "snack mix", "no-bake", "make-ahead", "gift"],
+ "category": [
+  "snack",
+  "dessert"
+ ],
+ "cuisine": [
+  "american"
+ ],
+ "keywords": [
+  "holiday",
+  "christmas",
+  "snack mix",
+  "no-bake",
+  "make-ahead",
+  "gift"
+ ],
  "added": "2026-12-12"
 }

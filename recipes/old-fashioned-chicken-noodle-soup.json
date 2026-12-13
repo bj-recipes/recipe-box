@@ -9,22 +9,64 @@
  "total": 60,
  "ingredients": [
   "Chicken:",
-  ["1 1/2 lb bone-in chicken breasts and/or thighs, trimmed", "bone-in chicken"],
-  ["1/4 tsp salt", "salt"],
-  ["1/4 tsp pepper", "pepper"],
-  ["1 tbsp vegetable oil", "vegetable oil"],
+  [
+   "1 1/2 lb bone-in chicken breasts and/or thighs, trimmed",
+   "bone-in chicken"
+  ],
+  [
+   "1/4 tsp salt",
+   "salt"
+  ],
+  [
+   "1/4 tsp pepper",
+   "pepper"
+  ],
+  [
+   "1 tbsp vegetable oil",
+   "vegetable oil"
+  ],
   "Soup:",
-  ["2 quarts chicken broth", "chicken broth"],
-  ["1 onion, chopped", "onion"],
-  ["1 carrot, peeled and cut into 1/2-inch pieces", "carrot"],
-  ["1 celery rib, cut into 1/2-inch pieces", "celery"],
-  ["2 sprigs fresh thyme", "thyme"],
-  ["1 bay leaf", "bay leaf"],
-  ["1/4 tsp salt", "salt"],
+  [
+   "2 quarts chicken broth",
+   "chicken broth"
+  ],
+  [
+   "1 onion, chopped",
+   "onion"
+  ],
+  [
+   "1 carrot, peeled and cut into 1/2-inch pieces",
+   "carrot"
+  ],
+  [
+   "1 celery rib, cut into 1/2-inch pieces",
+   "celery"
+  ],
+  [
+   "2 sprigs fresh thyme",
+   "thyme"
+  ],
+  [
+   "1 bay leaf",
+   "bay leaf"
+  ],
+  [
+   "1/4 tsp salt",
+   "salt"
+  ],
   "Noodles and finish:",
-  ["5 oz spaghetti, broken into 1-inch pieces", "spaghetti"],
-  ["1 tbsp minced fresh parsley", "parsley"],
-  ["Salt and pepper, to taste", "salt and pepper"]
+  [
+   "1 1/2 cups spaghetti, broken into 1-inch pieces (5 oz)",
+   "spaghetti"
+  ],
+  [
+   "1 tbsp minced fresh parsley",
+   "parsley"
+  ],
+  [
+   "Salt and pepper, to taste",
+   "salt and pepper"
+  ]
  ],
  "steps": [
   "Food Prep:",
@@ -43,10 +85,21 @@
   "Noodles: Bring the soup back to a boil over medium-high heat. Add the spaghetti and cook uncovered, stirring often, until tender, 9 to 11 minutes.",
   "Stir in the chicken and parsley and cook until warmed through, about 2 minutes. Season with salt and pepper to taste and serve."
  ],
- "notes": "* Prep time estimated; the source gave 1 hour total.\n* Cook time is the source's browning, simmering and pasta times plus time to come to a boil and shred the chicken.\n* Converted from cups: chicken broth (8 cups, as quarts). Spaghetti kept as weight (the source also says 1 1/2 cups).\n* Serves 4 to 6.\n* Swap: 4 oz (2 cups) egg noodles for the spaghetti, or fresh dill for the parsley.\n* Make ahead: make the soup through shredding the chicken, then refrigerate the broth and chicken, covered, up to 2 days. Return to a boil and continue with the noodles.",
+ "notes": "* Prep time estimated; the source gave 1 hour total.\n* Cook time is the source's browning, simmering and pasta times plus time to come to a boil and shred the chicken.\n* Serves 4 to 6.\n* Swap: 2 cups egg noodles for the spaghetti, or fresh dill for the parsley.\n* Make ahead: make the soup through shredding the chicken, then refrigerate the broth and chicken, covered, up to 2 days. Return to a boil and continue with the noodles.",
  "source": "https://www.americastestkitchen.com/recipes/10555-old-fashioned-chicken-noodle-soup",
- "category": ["soup", "dinner"],
- "cuisine": ["american"],
- "keywords": ["soup", "chicken", "comfort food", "weeknight", "make-ahead"],
+ "category": [
+  "soup",
+  "dinner"
+ ],
+ "cuisine": [
+  "american"
+ ],
+ "keywords": [
+  "soup",
+  "chicken",
+  "comfort food",
+  "weeknight",
+  "make-ahead"
+ ],
  "added": "2026-12-12"
 }

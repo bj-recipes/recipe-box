@@ -9,23 +9,68 @@
  "total": 75,
  "ingredients": [
   "Roasted vegetables:",
-  ["1 head cauliflower (2 lb), cored, cut into 1-inch florets", "cauliflower"],
-  ["1 leek, white and light green parts only, halved lengthwise, sliced 1/2 inch thick, washed thoroughly", "leek"],
-  ["1 Yukon gold potato (8 oz), peeled, cut into 1-inch pieces", "Yukon gold potato"],
-  ["5 cloves garlic, smashed and peeled", "garlic"],
-  ["2 tsp fresh thyme leaves", "thyme"],
-  ["3 tbsp extra-virgin olive oil", "extra-virgin olive oil"],
-  ["1 1/2 tsp kosher salt, plus more to taste", "kosher salt"],
-  ["1/2 tsp pepper, plus more to taste", "pepper"],
+  [
+   "1 head cauliflower (2 lb), cored, cut into 1-inch florets",
+   "cauliflower"
+  ],
+  [
+   "1 leek, white and light green parts only, halved lengthwise, sliced 1/2 inch thick, washed thoroughly",
+   "leek"
+  ],
+  [
+   "1 Yukon gold potato (8 oz), peeled, cut into 1-inch pieces",
+   "Yukon gold potato"
+  ],
+  [
+   "5 cloves garlic, smashed and peeled",
+   "garlic"
+  ],
+  [
+   "2 tsp fresh thyme leaves",
+   "thyme"
+  ],
+  [
+   "3 tbsp extra-virgin olive oil",
+   "extra-virgin olive oil"
+  ],
+  [
+   "1 1/2 tsp kosher salt, plus more to taste",
+   "kosher salt"
+  ],
+  [
+   "1/2 tsp pepper, plus more to taste",
+   "pepper"
+  ],
   "Soup:",
-  ["32 fl oz chicken broth, plus extra as needed", "chicken broth"],
-  ["4 fl oz heavy cream", "heavy cream"],
+  [
+   "4 cups chicken broth, plus extra as needed",
+   "chicken broth"
+  ],
+  [
+   "1/2 cup heavy cream",
+   "heavy cream"
+  ],
   "Gratin topping:",
-  ["2 tbsp minced fresh parsley", "parsley"],
-  ["1 tbsp Dijon mustard", "Dijon mustard"],
-  ["2 tbsp extra-virgin olive oil", "extra-virgin olive oil"],
-  ["6 oz crusty bread, cut into 1-inch pieces (4 cups)", "crusty bread"],
-  ["3 oz sharp cheddar, shredded (3/4 cup)", "sharp cheddar"]
+  [
+   "2 tbsp minced fresh parsley",
+   "parsley"
+  ],
+  [
+   "1 tbsp Dijon mustard",
+   "Dijon mustard"
+  ],
+  [
+   "2 tbsp extra-virgin olive oil",
+   "extra-virgin olive oil"
+  ],
+  [
+   "4 cups crusty bread, cut into 1-inch pieces (6 oz)",
+   "crusty bread"
+  ],
+  [
+   "3/4 cup shredded sharp cheddar (3 oz)",
+   "sharp cheddar"
+  ]
  ],
  "steps": [
   "Food Prep:",
@@ -47,10 +92,20 @@
   "Scatter the bread over the soup and sprinkle the cheddar on top.",
   "Broil until the cheese is melted and lightly browned and the croutons are crisp, 2 to 3 minutes. Serve right away."
  ],
- "notes": "* Prep time estimated; the source gave 1 hour total. To save about 10 minutes, mince the parsley, cut the bread, shred the cheese and make the dressing while the vegetables roast.\n* Cook time is the source's 35- to 40-minute roast and 2- to 3-minute broil, plus a few minutes to purée.\n* Converted from cups: chicken broth, heavy cream (as fl oz).\n* No immersion blender: purée the soup in batches in a regular blender until smooth, then return it to the pot.\n* Serve as a first course, or with a green salad for a lighter meal.",
+ "notes": "* Prep time estimated; the source gave 1 hour total. To save about 10 minutes, mince the parsley, cut the bread, shred the cheese and make the dressing while the vegetables roast.\n* Cook time is the source's 35- to 40-minute roast and 2- to 3-minute broil, plus a few minutes to purée.\n* No immersion blender: purée the soup in batches in a regular blender until smooth, then return it to the pot.\n* Serve as a first course, or with a green salad for a lighter meal.",
  "source": "https://www.americastestkitchen.com/recipes/17567-cheesy-roasted-cauliflower-gratin-soup",
- "category": ["soup", "dinner"],
- "cuisine": ["american"],
- "keywords": ["soup", "cauliflower", "gratin", "one-pot"],
+ "category": [
+  "soup",
+  "dinner"
+ ],
+ "cuisine": [
+  "american"
+ ],
+ "keywords": [
+  "soup",
+  "cauliflower",
+  "gratin",
+  "one-pot"
+ ],
  "added": "2026-12-12"
 }

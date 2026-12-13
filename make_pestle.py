@@ -144,6 +144,61 @@ def recipe(r):
              "totalTime", "prepTime", "cookTime"]   # same order as Pestle's own export
     return {k: out[k] for k in order if k in out}
 
+STOP = set("the and or for with plus extra fresh ground large medium small whole dried minced chopped "
+           "finely sliced diced kosher sea fine about into from your any one two all few splash roughly lightly "
+           "packed warm cold cooking softened melted".split())
+
+def words(t):
+    return [w for w in re.split(r"[^a-zà-ÿ]+", t.lower()) if w]
+
+def stem(w):
+    return w[:-2] if w.endswith("es") and len(w) > 4 else w[:-1] if w.endswith("s") and len(w) > 3 else w
+
+GENERIC = set("chile chiles pepper peppers leaves leaf breasts breast thighs thigh legs drumsticks cheese beans "
+              "paste powder flakes seeds stalks stalk sprigs halves fillets steaks florets wedges zest juice "
+              "extract sauce stock broth shoulder loin roast chops bread water".split())
+
+def link_warnings(r):
+    """Step words Pestle may link to the wrong ingredient. Pestle links any step word found in an
+    ingredient's name, so a word that names an ingredient only as a modifier ("vegetable" in
+    vegetable oil, "low" in low-sodium broth, "juice" in lime juice) gets linked wherever a step
+    uses it for something else ("vegetable mix", "medium-low", "Juice the limes"). Flags such
+    words once per recipe; reword the step or the ingredient line if the use isn't that ingredient."""
+    key, mods = set(), {}
+    for i in r["ingredients"]:
+        if isinstance(i, str): continue
+        text = re.sub(r"\(.*?\)", "", i[0].split(",")[0])
+        text = re.sub(r"^[\d\s/.-]+(to [\d\s/.-]+)?", "", text)   # amount
+        text = re.sub(r"^(cups?|tbsp|tsp|fl oz|oz|lb|quarts?|cloves?|sticks?|pinch|cans?|packages?)\b\s*", "", text)
+        for n in {i[1], text}:
+            ws = [stem(w) for w in words(n) if w not in STOP and len(w) > 2]
+            if not ws: continue
+            key.add(ws[-1])
+            if len(ws) > 1 and ws[-1] in {stem(g) for g in GENERIC}: key.add(ws[-2])
+            for w in ws[:-1]: mods.setdefault(w, set()).add((" ".join(words(n)), ws[-1]))
+    out = {}
+    for n, s in enumerate(x for x in r["steps"] if not x.rstrip().endswith(":")):
+        raw = words(s); tw = [stem(w) for w in raw]
+        for k, w in enumerate(tw):
+            if w in mods and w not in key and not any(h in tw[k+1:k+3] for _, h in mods[w]):
+                out.setdefault(raw[k], (sorted(m for m, _ in mods[w]), []))[1].append(n + 1)
+    return [f'LINK? "{w}" from {", ".join(m)}: steps {", ".join(map(str, dict.fromkeys(st)))}'
+            for w, (m, st) in out.items()]
+
+DRINKS = {"drink", "drinks", "cocktail", "cocktails", "beverage", "beverages"}
+METRIC = re.compile(r"\b\d+(?:\.\d+)?\s?(?:g|grams?|kg|ml|mL|l|liters?|litres?|cm|mm)\b|°C|\bliters?\b|\blitres?\b")
+
+def unit_warnings(r):
+    """House-style unit checks: fl oz only in drinks, quarts only whole, no metric anywhere."""
+    out, drink = [], bool(DRINKS & {c.lower() for c in r.get("category", [])})
+    for i in r["ingredients"]:
+        t = i if isinstance(i, str) else i[0]
+        if re.search(r"\bfl\.? ?oz\b", t) and not drink: out.append(f"UNIT? fl oz outside a drink: {t}")
+        if re.search(r"\d+/\d+ quarts?\b|\bquarts? \(", t): out.append(f"UNIT? quarts that aren't whole: {t}")
+    for t in [r.get("description", ""), r.get("notes", "")] + r["steps"] + [i if isinstance(i, str) else i[0] for i in r["ingredients"]]:
+        if METRIC.search(t): out.append(f"UNIT? metric: {t[:70]}")
+    return out
+
 if __name__ == "__main__":
     src, dst = sys.argv[1], sys.argv[2]
     rec = recipe(json.load(open(src)))
@@ -166,3 +221,6 @@ if __name__ == "__main__":
         for st in sec["itemListElement"]:
             if amt.search(st["text"]):
                 print("AMOUNT IN STEP:", st["text"][:70])
+    spec = json.load(open(src))
+    for w in link_warnings(spec) + unit_warnings(spec):
+        print(w)

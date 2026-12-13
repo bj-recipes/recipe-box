@@ -8,15 +8,42 @@
  "cook": 85,
  "total": 105,
  "ingredients": [
-  ["1 lb (4 to 5 medium) leeks, cleaned, dark green parts removed", "leeks"],
-  ["3 tbsp unsalted butter", "unsalted butter"],
-  ["1/4 tsp kosher salt, plus more to taste", "kosher salt"],
-  ["14 oz (about 3 small) Yukon gold potatoes, peeled and diced small", "Yukon gold potatoes"],
-  ["32 fl oz vegetable broth", "vegetable broth"],
-  ["8 fl oz heavy cream", "heavy cream"],
-  ["8 fl oz buttermilk", "buttermilk"],
-  ["1/2 tsp white pepper", "white pepper"],
-  ["1 tbsp snipped chives", "chives"]
+  [
+   "1 lb (4 to 5 medium) leeks, cleaned, dark green parts removed",
+   "leeks"
+  ],
+  [
+   "3 tbsp unsalted butter",
+   "unsalted butter"
+  ],
+  [
+   "1/4 tsp kosher salt, plus more to taste",
+   "kosher salt"
+  ],
+  [
+   "14 oz (about 3 small) Yukon gold potatoes, peeled and diced small",
+   "Yukon gold potatoes"
+  ],
+  [
+   "4 cups vegetable broth",
+   "vegetable broth"
+  ],
+  [
+   "1 cup heavy cream",
+   "heavy cream"
+  ],
+  [
+   "1 cup buttermilk",
+   "buttermilk"
+  ],
+  [
+   "1/2 tsp white pepper",
+   "white pepper"
+  ],
+  [
+   "1 tbsp snipped chives",
+   "chives"
+  ]
  ],
  "steps": [
   "Food Prep:",
@@ -34,10 +61,18 @@
   "Serve:",
   "Ladle into bowls and sprinkle with the chives. Serve right away, or refrigerate and serve cold."
  ],
- "notes": "* Prep time estimated; the source said 25 min active.\n* Cook time is the source's 5 + 25 + 45 minutes, plus about 10 minutes estimated to bring the pot to a boil.\n* Total estimated; the source said 1 hr 40 min. You can dice the potatoes while the leeks cook to save time.\n* Converted from cups: heavy cream, buttermilk (as fl oz). Broth converted from 1 quart.\n* Equipment: 6-quart saucepan, immersion blender.\n* Good chilled in summer; refrigerate until cold before serving.",
+ "notes": "* Prep time estimated; the source said 25 min active.\n* Cook time is the source's 5 + 25 + 45 minutes, plus about 10 minutes estimated to bring the pot to a boil.\n* Total estimated; the source said 1 hr 40 min. You can dice the potatoes while the leeks cook to save time.\n* Equipment: 6-quart saucepan, immersion blender.\n* Good chilled in summer; refrigerate until cold before serving.",
  "source": "https://altonbrown.com/recipes/leek-potato-soup/",
- "category": ["soup"],
- "cuisine": ["american"],
- "keywords": ["soup", "vegetarian", "good eats"],
+ "category": [
+  "soup"
+ ],
+ "cuisine": [
+  "american"
+ ],
+ "keywords": [
+  "soup",
+  "vegetarian",
+  "good eats"
+ ],
  "added": "2026-12-12"
 }

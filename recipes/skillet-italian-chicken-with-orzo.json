@@ -9,19 +9,55 @@
  "total": 42,
  "ingredients": [
   "Chicken:",
-  ["1/2 tsp dried oregano", "dried oregano"],
-  ["1/4 tsp red pepper flakes", "red pepper flakes"],
-  ["1/2 tsp salt", "salt"],
-  ["1/4 tsp pepper", "pepper"],
-  ["4 boneless, skinless chicken breasts (about 1 1/2 lb)", "chicken breasts"],
-  ["1 tbsp extra-virgin olive oil", "extra-virgin olive oil"],
+  [
+   "1/2 tsp dried oregano",
+   "dried oregano"
+  ],
+  [
+   "1/4 tsp red pepper flakes",
+   "red pepper flakes"
+  ],
+  [
+   "1/2 tsp salt",
+   "salt"
+  ],
+  [
+   "1/4 tsp pepper",
+   "pepper"
+  ],
+  [
+   "4 boneless, skinless chicken breasts (about 1 1/2 lb)",
+   "chicken breasts"
+  ],
+  [
+   "1 tbsp extra-virgin olive oil",
+   "extra-virgin olive oil"
+  ],
   "Orzo:",
-  ["1 cup orzo", "orzo"],
-  ["3 cloves garlic, minced", "garlic"],
-  ["1 tbsp extra-virgin olive oil", "extra-virgin olive oil"],
-  ["1 (14.5-oz) can petite diced tomatoes", "petite diced tomatoes"],
-  ["12 fl oz low-sodium chicken broth", "low-sodium chicken broth"],
-  ["3 tbsp finely chopped fresh basil", "basil"]
+  [
+   "1 cup orzo",
+   "orzo"
+  ],
+  [
+   "3 cloves garlic, minced",
+   "garlic"
+  ],
+  [
+   "1 tbsp extra-virgin olive oil",
+   "extra-virgin olive oil"
+  ],
+  [
+   "1 (14.5-oz) can petite diced tomatoes",
+   "petite diced tomatoes"
+  ],
+  [
+   "1 1/2 cups chicken broth, low-sodium",
+   "chicken broth"
+  ],
+  [
+   "3 tbsp finely chopped fresh basil",
+   "basil"
+  ]
  ],
  "steps": [
   "Food Prep:",
@@ -37,10 +73,19 @@
   "Nestle the chicken and any juices from the plate into the skillet. Cover, turn the heat to medium-low and cook until the chicken is cooked through and the orzo is tender, 10 to 12 minutes.",
   "Sprinkle with the basil and serve."
  ],
- "notes": "* Prep time estimated; the source gave 30 minutes total.\n* Cook time is the source's toasting, browning and simmering times plus time to come to a boil.\n* Salt and pepper amounts are from the source's steps (its ingredient list gives none).\n* Converted from cups: chicken broth (as fl oz). Orzo kept in cups.",
+ "notes": "* Prep time estimated; the source gave 30 minutes total.\n* Cook time is the source's toasting, browning and simmering times plus time to come to a boil.\n* Salt and pepper amounts are from the source's steps (its ingredient list gives none).",
  "source": "https://www.americastestkitchen.com/recipes/5928-skillet-italian-chicken-with-orzo",
- "category": ["dinner"],
- "cuisine": ["italian"],
- "keywords": ["chicken", "one-pan", "weeknight", "orzo"],
+ "category": [
+  "dinner"
+ ],
+ "cuisine": [
+  "italian"
+ ],
+ "keywords": [
+  "chicken",
+  "one-pan",
+  "weeknight",
+  "orzo"
+ ],
  "added": "2026-12-12"
 }
