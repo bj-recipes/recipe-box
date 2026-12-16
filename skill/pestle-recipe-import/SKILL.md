@@ -96,6 +96,30 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
 - A house-style change applies to every recipe: when the rules change, update the existing
   specs too, not only new ones.
 
+## Source notes: America's Test Kitchen (americastestkitchen.com)
+- WebFetch reads the whole recipe even though the page says "This is a members' feature"
+  (that label is for gifting and saving). WebFetch answers with a summary, so ask it for every
+  ingredient line, each step's specifics, "Before You Begin", make-ahead or storage notes, and
+  anything missing. If it returns only part of a recipe, ask the user for a screenshot.
+- Photo: `curl` the page and read its `og:image` (a res.cloudinary.com URL). Replace the
+  transformation part (`c_fill,dpr_2.0,f_auto,...,q_auto:low`) with `c_fill,f_jpg,q_auto:good`
+  to get a full-size JPEG: `f_auto` can send WebP or AVIF. Credit "America's Test Kitchen".
+- Ingredient list gaps: ATK often lists "Salt and pepper" with no amounts and gives the amounts
+  in the steps, and the list can leave out something the steps use (broth in White Chicken
+  Chili). Read the steps for every amount and give each use its own line. "Divided" means one
+  line per use.
+- Times: ATK gives one "Time" figure, sometimes "X hours, plus Y cooling", with no prep/cook
+  split. Quote it in the prep note ("the source gave 1 hour total") and work out prep, cook and
+  total as usual.
+- Servings and yields given as a range ("Serves 4 to 6", "32 to 40 pieces"): use the low number
+  and add a note with the range.
+- "Before You Begin" holds substitutions, equipment and heat-level tips: put them in notes.
+  Skip "Why This Recipe Works".
+- Make-ahead notes refer to step numbers ("through step 3"): reword them to the action
+  ("through shredding the chicken"), since the steps are rewritten.
+- Steps often do prep during cooking ("while the chicken browns, pulse the vegetables"): move
+  it to Food Prep.
+
 ## Spec JSON shape
 ```json
 {
