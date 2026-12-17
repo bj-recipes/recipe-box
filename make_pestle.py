@@ -186,16 +186,19 @@ def link_warnings(r):
             for w, (m, st) in out.items()]
 
 DRINKS = {"drink", "drinks", "cocktail", "cocktails", "beverage", "beverages"}
+BAKING = {"bread", "breads", "dessert", "desserts", "cookies", "cookie", "cake", "cakes", "pastry", "baking"}
 METRIC = re.compile(r"\b\d+(?:\.\d+)?\s?(?:g|grams?|kg|ml|mL|l|liters?|litres?|cm|mm)\b|°C|\bliters?\b|\blitres?\b")
 
 def unit_warnings(r):
-    """House-style unit checks: fl oz only in drinks, quarts only whole, no metric anywhere."""
-    out, drink = [], bool(DRINKS & {c.lower() for c in r.get("category", [])})
+    """House-style unit checks: fl oz only in drinks, quarts only whole, metric only in baking ingredients."""
+    cats = {c.lower() for c in r.get("category", [])}
+    out, drink, baking = [], bool(DRINKS & cats), bool(BAKING & cats)
     for i in r["ingredients"]:
         t = i if isinstance(i, str) else i[0]
         if re.search(r"\bfl\.? ?oz\b", t) and not drink: out.append(f"UNIT? fl oz outside a drink: {t}")
         if re.search(r"\d+/\d+ quarts?\b|\bquarts? \(", t): out.append(f"UNIT? quarts that aren't whole: {t}")
-    for t in [r.get("description", ""), r.get("notes", "")] + r["steps"] + [i if isinstance(i, str) else i[0] for i in r["ingredients"]]:
+    ings = [] if baking else [i if isinstance(i, str) else i[0] for i in r["ingredients"]]
+    for t in [r.get("description", ""), r.get("notes", "")] + r["steps"] + ings:
         if METRIC.search(t): out.append(f"UNIT? metric: {t[:70]}")
     return out
 

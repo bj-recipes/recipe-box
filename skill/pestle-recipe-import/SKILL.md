@@ -30,7 +30,7 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
    The script prints each ingredient with the amounts and units it marked, the step sections,
    then warnings. Fix every warning before publishing:
    - `AMOUNT IN STEP`: move the amount to the ingredient list (see Steps).
-   - `UNIT?`: fl oz outside a drink, quarts that aren't whole, or metric anywhere (see Units).
+   - `UNIT?`: fl oz outside a drink, quarts that aren't whole, or metric outside baking ingredient lines (see Units).
    - `LINK?`: a step word Pestle will link to an ingredient. If the step means that
      ingredient, leave it; if not, reword (see Ingredient links).
 4. **Publish to the Recipe Box** (details below): add the spec (and photo, if any) to the repo,
@@ -168,19 +168,25 @@ Follow it for every recipe.
 - Put qualifiers that a step word could collide with after a comma, so they aren't part of the
   name Pestle links: "3 cups chicken broth, low-sodium" (steps say "medium-low").
 
-### Units (US only; never metric; every amount in a unit Pestle's Scale or Convert handles)
+### Units (US; metric only in baking ingredients; every amount in a unit Pestle's Scale or Convert handles)
 The cook thinks in cups, tablespoons and teaspoons. Weights are only for things that need
-precision.
+precision, and baking keeps the source's own measures.
 - **Default, liquid or dry: cups, tbsp, tsp.** "1/3 cup lemon juice", "1/2 cup tahini",
   "1 cup rice", "3 cups grated cheddar". Thick, spoonable things (tahini, yogurt, sour cream,
   peanut butter, cream cheese) the same. Under 1/4 cup: tbsp and tsp. An amount between cup
   marks: "1/2 cup plus 2 tbsp", never "5 fl oz".
-- **oz by weight only for precision:** baking (bread, cakes, cookies, pastry, pancakes and
-  waffles, tortillas and flatbreads, pie and tart crusts, including a crust on a savory dish),
-  roux and gravy flour, and coffee. Weigh the flour, sugar, butter and other fats and bulk dry
-  goods there; whole and half pounds as lb ("1 lb"), otherwise oz ("20 oz"), to the nearest
-  1/4 oz as fractions. In those recipes, small amounts (leaveners, salt, spices, extracts) stay
-  in tsp and tbsp, and liquids stay in cups.
+- **Baking: the source's own measures, exactly as printed.** For baking (bread, cakes, cookies,
+  pastry, pancakes and waffles, tortillas and flatbreads, pie and tart crusts, including a crust
+  on a savory dish), keep every amount the source gives, grams included, in the source's order:
+  "2 1/2 cups (13 3/4 oz / 390 g) whole-wheat flour", "320 g (2 1/4 cups) all-purpose flour",
+  "5 tbsp unsalted butter". Don't convert, round, add or drop measures. Only write fractions
+  with a slash, units as Pestle names them (cups, tbsp, tsp, oz, lb, g, mL), and temperatures
+  in °F. If the source gives a single measure, keep that one. An amount split between two uses
+  stays in the source's unit ("4 tbsp" and "1 tbsp" from "5 tablespoons"). Give baking
+  recipes a `category` of bread, dessert, cookies, cake or pastry; the check script allows
+  grams in their ingredient lines.
+- **oz by weight only for precision:** roux and gravy flour, and coffee. Whole and half pounds
+  as lb ("1 lb"), otherwise oz ("20 oz"), to the nearest 1/4 oz as fractions.
 - **Drinks and cocktails:** fl oz is fine (jiggers are marked in oz).
 - **Quarts** only for whole quarts of 2 or more: "2 quarts chicken broth", "3 quarts water".
   Anything else stays in cups: "6 cups water", not "1 1/2 quarts".
@@ -190,8 +196,8 @@ precision.
   by the pound (potatoes, leeks, mushrooms, green beans, kale, spinach by the bag), long pasta
   and boxes of mixed pasta shapes, and blocks like guava paste.
 - Butter outside baking: tbsp or cups with the stick count, "4 tbsp (1/2 stick) unsalted
-  butter", "1/2 cup (1 stick) butter". In baking, oz with the stick count: "4 oz (1 stick)".
-- Converting to weights (baking): from grams when the source gives them (28.35 g = 1 oz).
+  butter", "1/2 cup (1 stick) butter". In baking, as the source prints it.
+- Converting to weights (roux, gravy flour, coffee): from grams when the source gives them (28.35 g = 1 oz).
   From cups, use these weights per cup: all-purpose or bread flour 4 1/4 oz, granulated sugar
   7 oz, packed brown sugar 7 1/2 oz, confectioners' sugar 4 oz, chocolate chips 6 oz, chopped
   walnuts 4 oz, rolled oats 3 1/8 oz, butter 8 oz (1 stick = 4 oz), cocoa 3 oz, sliced almonds
@@ -204,7 +210,8 @@ precision.
 - When you convert, add a note bullet naming those lines: "* Converted from grams: flour,
   sugar." If rounding moved an amount noticeably, say so.
 - Fractions as "1 1/2" or "1/4" with a slash, never decimals or ½-style characters.
-- No metric anywhere: not in brackets, notes, descriptions or steps ("makes about 1 quart",
+- No metric outside baking ingredient lines: not in other recipes' ingredients, and never in
+  notes, descriptions or steps ("makes about 1 quart",
   not "1 liter"). Temperatures in °F.
 
 ### Steps (one line each)
@@ -505,16 +512,19 @@ def link_warnings(r):
             for w, (m, st) in out.items()]
 
 DRINKS = {"drink", "drinks", "cocktail", "cocktails", "beverage", "beverages"}
+BAKING = {"bread", "breads", "dessert", "desserts", "cookies", "cookie", "cake", "cakes", "pastry", "baking"}
 METRIC = re.compile(r"\b\d+(?:\.\d+)?\s?(?:g|grams?|kg|ml|mL|l|liters?|litres?|cm|mm)\b|°C|\bliters?\b|\blitres?\b")
 
 def unit_warnings(r):
-    """House-style unit checks: fl oz only in drinks, quarts only whole, no metric anywhere."""
-    out, drink = [], bool(DRINKS & {c.lower() for c in r.get("category", [])})
+    """House-style unit checks: fl oz only in drinks, quarts only whole, metric only in baking ingredients."""
+    cats = {c.lower() for c in r.get("category", [])}
+    out, drink, baking = [], bool(DRINKS & cats), bool(BAKING & cats)
     for i in r["ingredients"]:
         t = i if isinstance(i, str) else i[0]
         if re.search(r"\bfl\.? ?oz\b", t) and not drink: out.append(f"UNIT? fl oz outside a drink: {t}")
         if re.search(r"\d+/\d+ quarts?\b|\bquarts? \(", t): out.append(f"UNIT? quarts that aren't whole: {t}")
-    for t in [r.get("description", ""), r.get("notes", "")] + r["steps"] + [i if isinstance(i, str) else i[0] for i in r["ingredients"]]:
+    ings = [] if baking else [i if isinstance(i, str) else i[0] for i in r["ingredients"]]
+    for t in [r.get("description", ""), r.get("notes", "")] + r["steps"] + ings:
         if METRIC.search(t): out.append(f"UNIT? metric: {t[:70]}")
     return out
 
