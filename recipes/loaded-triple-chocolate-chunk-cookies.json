@@ -1,0 +1,48 @@
+{
+ "image": "images/loaded-triple-chocolate-chunk-cookies.jpg",
+ "photo_credit": "America's Test Kitchen",
+ "title": "Loaded Triple-Chocolate Chunk Cookies",
+ "description": "Allow 15 minutes after baking for the cookies to cool. Big, chewy brown sugar cookies packed with chopped white, milk and bittersweet chocolate, underbaked on purpose so they stay soft; makes 16.",
+ "plan_ahead": [
+  "Cool the baked cookies, 5 minutes on the sheet and 10 minutes on a rack."
+ ],
+ "servings": "16",
+ "prep": 25,
+ "cook": 20,
+ "total": 60,
+ "ingredients": [
+  ["12 tbsp unsalted butter, melted", "unsalted butter"],
+  ["4 oz (113 g) white chocolate, chopped", "white chocolate"],
+  ["4 oz (113 g) milk chocolate, chopped", "milk chocolate"],
+  ["4 oz (113 g) bittersweet chocolate, chopped", "bittersweet chocolate"],
+  ["2 1/4 cups (11 1/4 oz / 319 g) all-purpose flour", "all-purpose flour"],
+  ["1 tsp table salt", "table salt"],
+  ["3/4 tsp baking soda", "baking soda"],
+  ["1 cup packed (7 oz / 198 g) light brown sugar", "light brown sugar"],
+  ["1/2 cup (3 1/2 oz / 99 g) granulated sugar", "granulated sugar"],
+  ["2 large eggs", "eggs"],
+  ["1 1/2 tsp vanilla extract", "vanilla extract"]
+ ],
+ "steps": [
+  "Food Prep:",
+  "Melt the butter.",
+  "Chop the white, milk and bittersweet chocolate.",
+  "Flour mix: In a bowl, whisk together the flour, salt and baking soda.",
+  "Line 2 rimmed sheet pans with parchment paper.",
+  "Heat the oven to 425°F with a rack in the middle.",
+  "Dough: In a stand mixer fitted with the paddle, beat the brown sugar, melted butter and granulated sugar on medium speed for about 1 minute, scraping down the bowl as needed. Add the eggs and vanilla and beat for about 30 seconds.",
+  "Turn the mixer to low and slowly add the flour mix, mixing for about 30 seconds and stopping while a few streaks of flour remain. Add all three chocolates and mix until evenly spread through the dough, about 30 seconds.",
+  "Shape: Divide the dough into 16 equal portions, sharing any leftover dough among them. With wet hands, roll each into a ball.",
+  "Set 8 balls on each sheet, evenly spaced, and flatten each by hand to 3/4 inch thick.",
+  "Cook:",
+  "Bake 1 sheet at a time until the centers are puffed and still very pale, 8 to 10 minutes. They will look underdone.",
+  "Serve:",
+  "Let the cookies cool on the sheet for 5 minutes, then move them to a wire rack with a spatula and cool 10 minutes more. Serve warm."
+ ],
+ "notes": "* Prep time estimated, including shaping; the source gave 1 hour total.\n* Measurements as the source prints them.\n* Each dough portion is about 2 1/2 oz (about 1/4 cup).\n* Underbaking keeps the cookies chewy after they cool.\n* Makes 16 cookies.",
+ "source": "https://www.americastestkitchen.com/recipes/14279-loaded-triple-chocolate-chunk-cookies",
+ "category": ["dessert", "cookies"],
+ "cuisine": ["american"],
+ "keywords": ["cookies", "chocolate chunk", "white chocolate", "milk chocolate"],
+ "added": "2026-12-16"
+}
