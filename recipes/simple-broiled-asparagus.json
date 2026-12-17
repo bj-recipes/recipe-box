@@ -1,0 +1,49 @@
+{
+ "image": "images/simple-broiled-asparagus.jpg",
+ "photo_credit": "America's Test Kitchen",
+ "title": "Simple Broiled Asparagus",
+ "description": "Thin asparagus spears tossed with olive oil, salt and pepper and broiled until tender and lightly browned.",
+ "servings": "6",
+ "prep": 10,
+ "cook": 10,
+ "total": 25,
+ "ingredients": [
+  [
+   "2 lb thin asparagus spears (2 bunches), tough ends trimmed",
+   "asparagus"
+  ],
+  [
+   "1 tbsp olive oil",
+   "olive oil"
+  ],
+  [
+   "Salt and ground black pepper, to taste",
+   "salt and black pepper"
+  ]
+ ],
+ "steps": [
+  "Food Prep:",
+  "Set an oven rack to the top position, about 4 inches from the heating element, and heat the broiler.",
+  "Snap or trim the tough ends off the asparagus.",
+  "Toss the asparagus with the oil, salt and pepper, then spread it in a single layer on a heavy rimmed baking sheet.",
+  "Cook:",
+  "Broil the asparagus until tender and lightly browned, 8 to 10 minutes, shaking the pan halfway through to turn the spears.",
+  "Serve:",
+  "Cool the asparagus for 5 minutes, then arrange it on a serving dish."
+ ],
+ "notes": "* Prep time estimated (source gave no times beyond broiling and cooling). The total includes the 5 minutes of cooling.\n* The source gives no amounts for the salt and pepper.\n* The recipe can be halved.\n* Serves 6 to 8.",
+ "source": "https://www.americastestkitchen.com/recipes/295-simple-broiled-asparagus",
+ "category": [
+  "side"
+ ],
+ "cuisine": [
+  "american"
+ ],
+ "keywords": [
+  "asparagus",
+  "vegetables",
+  "broiled",
+  "quick"
+ ],
+ "added": "2026-12-16"
+}
