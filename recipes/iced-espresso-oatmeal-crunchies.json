@@ -14,20 +14,59 @@
  "total": 180,
  "ingredients": [
   "Cookies:",
-  ["4 oz (1 stick) unsalted butter, cut into 1/2-inch pieces and chilled", "unsalted butter"],
-  ["1 large egg yolk", "egg yolk"],
-  ["2 tsp instant espresso powder", "instant espresso powder"],
-  ["1 tsp vanilla extract", "vanilla extract"],
-  ["5 oz (1 2/3 cups) old-fashioned rolled oats", "rolled oats"],
-  ["5 1/4 oz (3/4 cup packed) dark brown sugar", "dark brown sugar"],
-  ["2 1/2 oz (1/2 cup) all-purpose flour", "all-purpose flour"],
-  ["1/2 tsp table salt", "table salt"],
-  ["1/2 tsp baking soda", "baking soda"],
+  [
+   "114 g (8 tbsp) unsalted butter, cut into 1/2-inch pieces and chilled",
+   "unsalted butter"
+  ],
+  [
+   "1 large egg yolk",
+   "egg yolk"
+  ],
+  [
+   "2 tsp instant espresso powder",
+   "instant espresso powder"
+  ],
+  [
+   "1 tsp vanilla extract",
+   "vanilla extract"
+  ],
+  [
+   "142 g (1 2/3 cups) old-fashioned rolled oats",
+   "rolled oats"
+  ],
+  [
+   "149 g (3/4 cup packed) dark brown sugar",
+   "dark brown sugar"
+  ],
+  [
+   "71 g (1/2 cup) all-purpose flour",
+   "all-purpose flour"
+  ],
+  [
+   "1/2 tsp table salt",
+   "table salt"
+  ],
+  [
+   "1/2 tsp baking soda",
+   "baking soda"
+  ],
   "Icing:",
-  ["1 large egg white", "egg white"],
-  ["1/2 tsp instant espresso powder", "instant espresso powder"],
-  ["5 1/4 oz (1 1/3 cups) confectioners' sugar", "confectioners' sugar"],
-  ["1/2 to 1 tsp water, if needed", "water"]
+  [
+   "1 large egg white",
+   "egg white"
+  ],
+  [
+   "1/2 tsp instant espresso powder",
+   "instant espresso powder"
+  ],
+  [
+   "151 g (1 1/3 cups) confectioners' sugar",
+   "confectioners' sugar"
+  ],
+  [
+   "1/2 to 1 tsp water, if needed",
+   "water"
+  ]
  ],
  "steps": [
   "Food Prep:",
@@ -51,10 +90,21 @@
   "Dip: One at a time, dip the top of each cookie into the icing without submerging it, so only the craggy peaks are coated. Let the excess drip back into the bowl, then set the cookie icing side up on the rack.",
   "Let the icing set, about 30 minutes, before serving."
  ],
- "notes": "* Prep time estimated, including shaping, slicing and dipping; the source said 1 hour, plus 2 hours chilling and cooling.\n* Cooling time before icing estimated; the source says to cool completely.\n* Converted from grams: oats, brown sugar, flour, butter, confectioners' sugar (the source's cup measures are kept in brackets).\n* The yolk and the white come from one egg.\n* With this much sugar, the icing is safe at room temperature for up to 1 week. Use pasteurized egg white if raw egg white concerns you.\n* Keep the cookies at room temperature for up to 1 week; they stay crunchy.\n* Makes about 40 cookies.",
+ "notes": "* Prep time estimated, including shaping, slicing and dipping; the source said 1 hour, plus 2 hours chilling and cooling.\n* Cooling time before icing estimated; the source says to cool completely.\n* Measurements as the source prints them.\n* The yolk and the white come from one egg.\n* With this much sugar, the icing is safe at room temperature for up to 1 week. Use pasteurized egg white if raw egg white concerns you.\n* Keep the cookies at room temperature for up to 1 week; they stay crunchy.\n* Makes about 40 cookies.",
  "source": "https://www.americastestkitchen.com/recipes/100024-iced-espresso-oatmeal-crunchies",
- "category": ["dessert", "cookies"],
- "cuisine": ["american"],
- "keywords": ["cookies", "oatmeal", "espresso", "slice and bake", "holiday baking"],
+ "category": [
+  "dessert",
+  "cookies"
+ ],
+ "cuisine": [
+  "american"
+ ],
+ "keywords": [
+  "cookies",
+  "oatmeal",
+  "espresso",
+  "slice and bake",
+  "holiday baking"
+ ],
  "added": "2026-12-16"
 }
