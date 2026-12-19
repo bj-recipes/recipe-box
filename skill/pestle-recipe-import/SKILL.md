@@ -21,11 +21,19 @@ the script below (taken from the user's export of Dec 10, 2026). If imports star
 a new device or account, ask for a fresh export from the Pestle Mac app and update them.
 
 ## Steps
-1. **Read the source.** Cookbook photo, screenshot, pasted text or URL (fetch it). Read every
+1. **Check the skill is current, before any recipe.** Attach and pull the Recipe Box repo
+   (below), then compare its `skill/pestle-recipe-import/SKILL.md` with the saved skill (the
+   copy under `/root/.claude/skills/synced/*/pestle-recipe-import/SKILL.md`, or the text loaded
+   for this run): `diff` them. If they match, go on. If the repo's copy is newer, propose it as
+   an update with `propose_skills` (kind improvement, the repo file as the full `skillMd`), say
+   in one line what changed, and follow the repo version for this recipe without waiting on
+   the card. If the saved copy has something the repo lacks, copy it into the repo (and its
+   script into `make_pestle.py`), commit and push before going on.
+2. **Read the source.** Cookbook photo, screenshot, pasted text or URL (fetch it). Read every
    page; a recipe can span several. If a line is cut off or unreadable, or the recipe points to
    another page ("see page 12"), ask. Never guess an amount.
-2. **Write a spec JSON per recipe** in the house style (shape below).
-3. **Build and check:** `python3 -I make_pestle.py spec.json "out/<Recipe Name>.pestle"`
+3. **Write a spec JSON per recipe** in the house style (shape below).
+4. **Build and check:** `python3 -I make_pestle.py spec.json "out/<Recipe Name>.pestle"`
    (or run `build.py` in the Recipe Box repo, which does the same for every recipe).
    The script prints each ingredient with the amounts and units it marked, the step sections,
    then warnings. Fix every warning before publishing:
@@ -33,12 +41,12 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
    - `UNIT?`: fl oz outside a drink, quarts that aren't whole, or metric outside baking ingredient lines (see Units).
    - `LINK?`: a step word Pestle will link to an ingredient. If the step means that
      ingredient, leave it; if not, reword (see Ingredient links).
-4. **Publish to the Recipe Box** (details below): add the spec (and photo, if any) to the repo,
+5. **Publish to the Recipe Box** (details below): add the spec (and photo, if any) to the repo,
    run `build.py`, commit and push. Reply with the recipe's link so the user can long-press it,
    tap Share, then Pestle. Send the `.pestle` file only if asked: it imports only in the
    **Pestle Mac app** (the iPhone app sends every opened file to its Paprika importer and fails
    with "unable to open the Paprika file", even for Pestle's own exports), and it has no photo.
-5. **Report** what you asked about, converted, estimated or left out.
+6. **Report** what you asked about, converted, estimated or left out.
 
 ## Recipe Box (GitHub Pages)
 - Repo: `bj-recipes/recipe-box` (a separate GitHub organization, kept off the user's own
