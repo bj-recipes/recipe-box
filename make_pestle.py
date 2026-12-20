@@ -102,7 +102,7 @@ def added(r):   # Pestle date from the spec's "added" (YYYY-MM-DD), so rebuilds 
     except (KeyError, ValueError): return time.time() - APPLE_EPOCH
 
 def note_blocks(r):
-    """Notes as (heading, [items]) blocks: Plan ahead, the tips, then Source. Shared with build.py."""
+    """Notes as (heading, [items]) blocks: Plan ahead, the tips, Claude's suggestions, then Source. Shared with build.py."""
     tips, plan = [], r.get("plan_ahead") or []
     for blk in r.get("notes", "").strip().split("\n\n"):
         lines = [ln.strip() for ln in blk.split("\n") if ln.strip()]
@@ -113,6 +113,7 @@ def note_blocks(r):
     out = []
     if plan: out.append(("Plan ahead:", plan))
     if tips: out.append((None, tips))
+    if r.get("suggestions"): out.append(("Claude's suggestions:", r["suggestions"]))
     if r.get("source"): out.append(("Source: " + r["source"], []))
     return out
 

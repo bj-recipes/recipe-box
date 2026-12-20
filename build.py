@@ -181,7 +181,7 @@ def recipe_page(r, url, pestle_name):
         if head:
             h = e(head)
             if head.startswith("Source: http"): h = f'Source: <a href="{e(r["source"])}">{e(r["source"])}</a>'
-            paras.append(f"<strong>{h}</strong>" if head == "Plan ahead:" else h)
+            paras.append(f"<strong>{h}</strong>" if head in ("Plan ahead:", "Claude's suggestions:") else h)
         paras += ["• " + e(x) for x in items]
     if paras:
         b.append('<div class="wprm-recipe-notes-container tasty-recipes-notes">'
