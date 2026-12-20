@@ -94,22 +94,23 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
        Shrink a few candidates to a contact sheet and look at them: pick the one closest to the
        finished dish (same kind of dish, pasta shape, topping, color). If nothing is close,
        leave the photo out and say so rather than use a misleading one.
-    3. Set `"photo_credit": "<Photographer> on Unsplash"` and `"photo_url"`: the photo's
-       Unsplash page. `build.py` links the credit to `photo_url`. Add a note:
+    3. Set `"photo_credit": "<Photographer> on Unsplash"` and `"photo_stand_in": true`. The
+       credit is plain text with no link: the photo is a copy kept in the repo, so it stays
+       even if the original is removed from the site. Add a note:
        "* Photo is a stand-in found online (the source had none); <how it differs>."
     4. Other sites (Wikimedia Commons, food blogs) only when Unsplash has nothing close and the
        file downloads from the shell; credit the photographer and site the same way. The
        Commons API answered 429 from the workspace in Dec 2026.
   - Set `"image"` and `"photo_credit"` in the spec: the credit names where the photo is from
-    ("Book Title", or the site's name). `build.py` shows it under the photo, linked to
-    `photo_url` if set, else to the source when that is a URL. When the source is unknown, leave `photo_credit` out and still
+    ("Book Title", or the site's name). `build.py` shows it under the photo, linked to the
+    source when that is a URL (plain text for stand-ins). When the source is unknown, leave `photo_credit` out and still
     add the photo.
   - The users' own dish photos replace it when sent. A photo sent later is added by editing
     the spec.
   - This is the two users' private household recipe box: unlisted, not indexed, not commercial.
     They have chosen to include credited source and stand-in photos for their own reference and
     take down any photo its owner asks them to (remove the image file and its `image`,
-    `photo_credit` and `photo_url` fields, then rebuild). Add the photo without
+    `photo_credit` and `photo_stand_in` fields, then rebuild). Add the photo without
     asking again.
 - **Feed icon:** `icon.png` at the repo root (512 px), copied into the site by `build.py` and
   named in the feed's `<image>` and as the pages' favicon. Pestle refreshes it only when the
@@ -346,7 +347,8 @@ them. Warn about them up front:
   and cocktails (the unit check reads it). Don't invent cook times the source lacks.
 - image (Recipe Box only): repo path of the dish photo, `images/<file>`.
 - photo_credit (Recipe Box only): where the photo is from, when it isn't the users' own.
-- photo_url (Recipe Box only): the stand-in photo's own page; the credit links there.
+- photo_stand_in (Recipe Box only): true for a photo found online rather than from the source;
+  its credit shows as plain text.
 
 ## make_pestle.py
 Write this file into the working directory if it isn't there. In the Recipe Box repo, use the
