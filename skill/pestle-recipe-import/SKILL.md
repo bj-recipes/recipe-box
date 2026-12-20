@@ -187,8 +187,8 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
 - `prep`, `cook`, `total` are whole minutes; `servings` is optional text.
 - `plan_ahead` (optional): one short line per wait or make-ahead task, saying what to start and
   how long it takes (see Plan ahead).
-- `notes`: one `* ` line per note. Don't add the Plan ahead items, the suggestions or the source
-  to `notes`; the scripts add them.
+- `notes`: one `* ` line per note. Don't add the Plan ahead items, the suggestions, the healthy
+  tips or the source to `notes`; the scripts add them.
 
 ## House style
 Follow it for every recipe.
@@ -354,18 +354,20 @@ them. Warn about them up front:
 - In the spec, one `* ` line per note: tips, substitutions, storage, what you estimated or
   converted. Short, one idea each.
 - The scripts write them for Pestle as: "Plan ahead:" and its items (if any), then each note,
-  then "Claude's suggestions:" and its items (if any), then "Source: ..." last, every item starting with "• " and a blank line between items. Both
+  then "Claude's suggestions:" and "Healthy tips:" with their items (if any), then "Source: ..." last, every item starting with "• " and a blank line between items. Both
   the page and the .pestle file get exactly this.
 
 ### Claude's suggestions
 Add `"suggestions"` only when you know a change that would make the dish significantly better;
 many recipes need none, so leave the field out rather than pad it. One short line each, at most
-two or three, shown after the notes under "Claude's suggestions:".
+two or three, shown after the notes under "Claude's suggestions:". Healthy tips go in their
+own field, `"healthy_tips"`, shown under their own heading ("Healthy tip:" or "Healthy tips:"),
+so the lines themselves never start with "Healthy tip".
 - Technique tips: a step that clearly improves the result (resting, dry-brining, separating,
   chilling, warming, a classic finishing touch), written as a plain, natural sentence ("Salt the
   steaks the night before..."). Don't start them all with "Consider" or any other stock word.
   Skip anything that only nudges the result.
-- "Healthy tip: ...": only for everyday dishes (chili, soups, weeknight pastas and skillets), a
+- Healthy tips (`healthy_tips`): only for everyday dishes (chili, soups, weeknight pastas and skillets), a
   swap that keeps a similar flavor and texture but makes the dish fit a weeknight rotation, such
   as 93/7 lean ground beef or half ground turkey, milk for cream where the dish already has body,
   or less oil where it isn't doing work. Never for indulgent or special-occasion food (mac and
@@ -389,8 +391,8 @@ with its URL). Either source's dish photo counts as a source photo, so it replac
 - servings: a number as text ("4"). Non-serving yields ("1 quart") go in the description.
 - category, cuisine, keywords: short lowercase tags. Use "drinks" as the category for drinks
   and cocktails (the unit check reads it). Don't invent cook times the source lacks.
-- suggestions: optional list of technique tips and "Healthy tip: ..." lines (see Claude's
-  suggestions).
+- suggestions: optional list of technique tips; healthy_tips: optional list of healthy swaps
+  (see Claude's suggestions).
 - image (Recipe Box only): repo path of the dish photo, `images/<file>`.
 - photo_credit (Recipe Box only): where the photo is from, when it isn't the users' own.
 - photo_stand_in (Recipe Box only): true for a photo found online rather than from the source;
@@ -506,7 +508,7 @@ def added(r):   # Pestle date from the spec's "added" (YYYY-MM-DD), so rebuilds 
     except (KeyError, ValueError): return time.time() - APPLE_EPOCH
 
 def note_blocks(r):
-    """Notes as (heading, [items]) blocks: Plan ahead, the tips, Claude's suggestions, then Source. Shared with build.py."""
+    """Notes as (heading, [items]) blocks: Plan ahead, the tips, Claude's suggestions, healthy tips, then Source. Shared with build.py."""
     tips, plan = [], r.get("plan_ahead") or []
     for blk in r.get("notes", "").strip().split("\n\n"):
         lines = [ln.strip() for ln in blk.split("\n") if ln.strip()]
@@ -518,6 +520,8 @@ def note_blocks(r):
     if plan: out.append(("Plan ahead:", plan))
     if tips: out.append((None, tips))
     if r.get("suggestions"): out.append(("Claude's suggestions:", r["suggestions"]))
+    ht = r.get("healthy_tips") or []
+    if ht: out.append(("Healthy tips:" if len(ht) > 1 else "Healthy tip:", ht))
     if r.get("source"): out.append(("Source: " + r["source"], []))
     return out
 
