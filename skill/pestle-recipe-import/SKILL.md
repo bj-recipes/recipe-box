@@ -372,6 +372,13 @@ two or three, shown after the notes under "Claude's suggestions:".
   cheese, fried chicken, desserts, holiday dishes): people make those to be rich.
 - Don't repeat what the recipe or its notes already say, and don't add amounts to steps.
 
+### Hybrid recipes
+When the users ask to compare a recipe with another one and borrow from it ("use the borrowed
+tweaks", "make a hybrid"), work the changes into the recipe itself: its ingredients, steps,
+times, plan-ahead and description. Don't park them in `suggestions`. Add a first note naming it
+a hybrid and listing what came from where, and credit both sources in `source` (the second
+with its URL). Either source's dish photo counts as a source photo, so it replaces a stand-in.
+
 ### Other fields
 - description: one line saying what the dish is, after the Plan ahead callout if there is one.
 - source: "<Book title>, p. <N>" for books, or the URL for web recipes. Use what the material
