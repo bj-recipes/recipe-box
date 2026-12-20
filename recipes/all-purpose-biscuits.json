@@ -1,0 +1,73 @@
+{
+ "title": "All-Purpose Biscuits",
+ "description": "Start 1 hour ahead: the dough rests 30 minutes before baking. Tall, flaky biscuits made with whole milk and cold butter, folded a few times for layers.",
+ "plan_ahead": [
+  "Rest the folded dough under a towel, 30 minutes."
+ ],
+ "servings": "6",
+ "prep": 15,
+ "cook": 15,
+ "total": 60,
+ "ingredients": [
+  [
+   "2 cups all-purpose flour",
+   "all-purpose flour"
+  ],
+  [
+   "2 tbsp baking powder",
+   "baking powder"
+  ],
+  [
+   "1 scant tbsp sugar",
+   "sugar"
+  ],
+  [
+   "1 tsp salt",
+   "salt"
+  ],
+  [
+   "5 tbsp unsalted butter, cold, preferably European-style",
+   "unsalted butter"
+  ],
+  [
+   "1 cup whole milk",
+   "whole milk"
+  ],
+  [
+   "All-purpose flour, for dusting",
+   "flour for dusting"
+  ]
+ ],
+ "steps": [
+  "Food Prep:",
+  "Sift the flour, baking powder, sugar and salt into a large bowl, then tip it into a food processor.",
+  "Cut the butter into pats, add it to the processor and pulse 5 or 6 times, until the mixture looks like rough crumbs. (Or cut the butter in by hand in the bowl with a fork or pastry cutter.)",
+  "Return the crumbs to the bowl, add the milk and stir with a fork until it forms a rough ball.",
+  "Turn the dough out onto a well-floured surface and pat it into a rough rectangle about 1 inch thick. Fold it over and gently pat it down again. Repeat the fold and pat 2 more times.",
+  "Rest: Cover the dough loosely with a kitchen towel and let it rest for 30 minutes. While it rests, heat the oven to 425°F.",
+  "Gently pat the dough out to a rectangle about 10 by 6 inches. Cut out biscuits with a floured biscuit cutter, pressing straight down without twisting, so the edges stay open and the biscuits rise.",
+  "Cook:",
+  "Set the biscuits on a cookie sheet and bake until golden brown, about 10 to 15 minutes."
+ ],
+ "notes": "* Serves 6 to 8.\n* A glass works if you have no biscuit cutter, but its duller edge gives slightly shorter biscuits.\n* Times: the source gave 1 hour total (5 minutes prep, 55 minutes cook). Prep here is estimated hands-on time and cook is the bake.",
+ "source": "NYT Cooking, by Sam Sifton",
+ "image": "images/all-purpose-biscuits.jpg",
+ "photo_credit": "NYT Cooking",
+ "source_files": [
+  "sources/all-purpose-biscuits.pdf"
+ ],
+ "category": [
+  "bread"
+ ],
+ "cuisine": [
+  "american",
+  "southern"
+ ],
+ "keywords": [
+  "biscuits",
+  "quick bread",
+  "breakfast",
+  "thanksgiving"
+ ],
+ "added": "2026-12-20"
+}
