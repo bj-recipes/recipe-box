@@ -1,85 +1,197 @@
 {
-  "title": "Tangzhong Cinnamon Rolls with Rum Caramel",
-  "description": "Start 2.5 hours ahead: soften the butter and cream cheese, cool the tangzhong and let the dough rise. Soft tangzhong cinnamon rolls with a dark-rum butter filling, baked on a rum caramel sauce and topped with a soft cream cheese frosting.",
-  "plan_ahead": [
-    "Set the filling butter, frosting butter and cream cheese out to soften, about 1 hour.",
-    "Cook the tangzhong and let it cool until lukewarm, about 30 minutes.",
-    "Let the dough rise until doubled, about 1.5 hours."
+ "title": "Tangzhong Cinnamon Rolls with Rum Caramel",
+ "description": "Start 2.5 hours ahead: soften the butter and cream cheese, cool the tangzhong and let the dough rise. Soft tangzhong cinnamon rolls with a dark-rum butter filling, baked on a rum caramel sauce and topped with a soft cream cheese frosting.",
+ "plan_ahead": [
+  "Set the filling butter, frosting butter and cream cheese out to soften, about 1 hour.",
+  "Cook the tangzhong and let it cool until lukewarm, about 30 minutes.",
+  "Let the dough rise until doubled, about 1.5 hours."
+ ],
+ "prep": 75,
+ "cook": 27,
+ "total": 195,
+ "ingredients": [
+  "Tangzhong:",
+  [
+   "2/3 cup whole milk",
+   "whole milk"
   ],
-  "prep": 75, "cook": 27, "total": 195,
-  "ingredients": [
-    "Tangzhong:",
-    ["2/3 cup whole milk", "whole milk"],
-    ["1 cup water", "water"],
-    ["2/3 cup bread flour", "bread flour"],
-    "Dough:",
-    ["1 1/3 cups whole milk, warmed to about 105°F", "whole milk"],
-    ["6 tsp instant yeast", "instant yeast"],
-    ["1 cup sugar", "sugar"],
-    ["6 tbsp Kerrygold salted butter", "Kerrygold salted butter"],
-    ["3 1/2 tsp kosher salt", "kosher salt"],
-    ["1 tbsp vanilla", "vanilla"],
-    ["2 eggs", "eggs"],
-    ["7 1/2 to 8 cups bread flour", "bread flour"],
-    "Filling:",
-    ["1 cup Kerrygold salted butter, softened", "Kerrygold salted butter"],
-    ["2 tbsp Kerrygold salted butter, for the rum butter", "Kerrygold salted butter"],
-    ["1 tbsp dark aged rum", "dark aged rum"],
-    ["4 1/2 tbsp Saigon cinnamon", "Saigon cinnamon"],
-    ["2 1/4 cups light brown sugar", "light brown sugar"],
-    "Sauce:",
-    ["1/4 cup dark aged rum, reduced to 1 tbsp", "dark aged rum"],
-    ["1/2 cup unsalted butter", "unsalted butter"],
-    ["1/4 cup white sugar", "white sugar"],
-    ["1/2 cup dark brown sugar", "dark brown sugar"],
-    ["Pinch of salt", "salt"],
-    ["1 tsp vanilla", "vanilla"],
-    ["2 tbsp heavy cream", "heavy cream"],
-    "Bake:",
-    ["3/4 cup heavy cream, warmed", "heavy cream"],
-    "Frosting:",
-    ["2 cups cream cheese, softened", "cream cheese"],
-    ["1 cup Kerrygold salted butter, softened", "Kerrygold salted butter"],
-    ["1 tbsp vanilla", "vanilla"],
-    ["1 tsp toasted milk powder (optional)", "toasted milk powder"],
-    ["3 to 4 drops fresh lemon juice", "lemon juice"],
-    ["5 to 7 cups powdered sugar, to taste", "powdered sugar"],
-    ["About 1/4 tsp fine kosher salt", "fine kosher salt"]
+  [
+   "1 cup water",
+   "water"
   ],
-  "steps": [
-    "Food Prep:",
-    "Soften: Set the softened-butter portions for the filling and frosting, and the cream cheese, out at room temperature.",
-    "Tangzhong: In a small saucepan over medium heat, whisk the tangzhong milk, water and bread flour until it thickens into a smooth, pudding-like paste. Set it aside to cool until lukewarm.",
-    "Melt the dough butter and let it cool slightly.",
-    "Yeast mix: In a large mixing bowl, whisk the warm milk, yeast and sugar. Let it stand until foamy, about 5 minutes.",
-    "Dough: Whisk the cooled tangzhong, melted dough butter, kosher salt, dough vanilla and eggs into the yeast mix.",
-    "Stir in the bread flour a cup at a time, starting with the lower amount, until a shaggy dough forms.",
-    "Knead by hand until smooth and elastic, 20 to 25 minutes. If it still feels too sticky at the 20-minute mark, add more bread flour a little at a time, only as much as you need.",
-    "Proof: Cover the dough in a greased bowl and proof until doubled, about 1.5 hours.",
-    "Cook:",
-    "Rum butter: In a small pan, heat the rum-butter portion until it just starts to sizzle (don't let it color), add the filling rum, let it cook down, then take it off the heat.",
-    "Filling: Mix the softened filling butter, the rum butter, the cinnamon and the light brown sugar into a spreadable paste.",
-    "Sauce: In a small saucepan, simmer the sauce rum until it's reduced to about a spoonful.",
-    "Add the unsalted butter, white sugar, dark brown sugar and the pinch of salt and stir over medium heat until the butter melts and the sugars dissolve. Off the heat, stir in the sauce vanilla and sauce cream.",
-    "Pour the sauce into the baking pan and spread it over the bottom.",
-    "Preheat the oven to 365°F.",
-    "Shape: Turn the dough out onto a floured counter and roll it into a large rectangle. Spread the filling evenly to the edges.",
-    "Roll it up tightly from a long side, cut it into even rolls and set them cut side up on the sauce.",
-    "Skip the second rise: brush the rolls with the warm cream.",
-    "Bake at 365°F until cooked through, about 27 minutes. Start checking at 22 minutes; the time depends on how tall and wide the rolls are.",
-    "Frosting: While the rolls bake, beat the cream cheese until smooth, then add the frosting butter and beat until smooth.",
-    "Beat in the frosting vanilla, the milk powder and the lemon juice.",
-    "Add the powdered sugar a cup at a time, tasting as you go. Stop while it's still soft: it should melt into the hot rolls, not sit stiff on top.",
-    "Beat in the fine kosher salt last, to taste.",
-    "Serve:",
-    "Spread the frosting over the hot rolls and serve warm."
+  [
+   "2/3 cup bread flour",
+   "bread flour"
   ],
-  "notes": "* The source lists ingredients and tips but only part of the method. The mixing, rising, shaping and sauce steps follow the usual method for tangzhong rolls.\n* Assumed: the sugar goes into the yeast mix, the dough butter is melted, the filling is the butter, rum butter, cinnamon and brown sugar mixed into a paste, and the sauce goes in the bottom of the pan under the rolls.\n* Rise time estimated (source gave none).\n* No second rise: the rolls go straight into the oven after the cream.\n* Pan size and number of rolls not given. With 7 1/2 to 8 cups of flour this is a big batch; plan on more than one 9x13 pan and split the sauce between them.\n* Kerrygold salted butter: the creator says it matters.\n* The toasted milk powder can be left out.\n* Prep time estimated (source gave none).\n* Photo is a public-domain stand-in from Wikimedia Commons, not the creator's rolls.",
-  "source": "butterlucknxttime, Threads post, Sep 27",
-  "image": "images/tangzhong-cinnamon-rolls-with-rum-caramel.jpg",
-  "photo_credit": "Wikimedia Commons, Cinamonroll1.jpg (public domain)",
-  "category": ["bread", "dessert", "breakfast"],
-  "cuisine": ["american"],
-  "keywords": ["cinnamon rolls", "tangzhong", "rum", "cream cheese frosting"],
-  "added": "2026-12-18"
+  "Dough:",
+  [
+   "1 1/3 cups whole milk, warmed to about 105°F",
+   "whole milk"
+  ],
+  [
+   "6 tsp instant yeast",
+   "instant yeast"
+  ],
+  [
+   "1 cup sugar",
+   "sugar"
+  ],
+  [
+   "6 tbsp Kerrygold salted butter",
+   "Kerrygold salted butter"
+  ],
+  [
+   "3 1/2 tsp kosher salt",
+   "kosher salt"
+  ],
+  [
+   "1 tbsp vanilla",
+   "vanilla"
+  ],
+  [
+   "2 eggs",
+   "eggs"
+  ],
+  [
+   "7 1/2 to 8 cups bread flour",
+   "bread flour"
+  ],
+  "Filling:",
+  [
+   "1 cup Kerrygold salted butter, softened",
+   "Kerrygold salted butter"
+  ],
+  [
+   "2 tbsp Kerrygold salted butter, for the rum butter",
+   "Kerrygold salted butter"
+  ],
+  [
+   "1 tbsp dark aged rum",
+   "dark aged rum"
+  ],
+  [
+   "4 1/2 tbsp Saigon cinnamon",
+   "Saigon cinnamon"
+  ],
+  [
+   "2 1/4 cups light brown sugar",
+   "light brown sugar"
+  ],
+  "Sauce:",
+  [
+   "1/4 cup dark aged rum, reduced to 1 tbsp",
+   "dark aged rum"
+  ],
+  [
+   "1/2 cup unsalted butter",
+   "unsalted butter"
+  ],
+  [
+   "1/4 cup white sugar",
+   "white sugar"
+  ],
+  [
+   "1/2 cup dark brown sugar",
+   "dark brown sugar"
+  ],
+  [
+   "Pinch of salt",
+   "salt"
+  ],
+  [
+   "1 tsp vanilla",
+   "vanilla"
+  ],
+  [
+   "2 tbsp heavy cream",
+   "heavy cream"
+  ],
+  "Bake:",
+  [
+   "3/4 cup heavy cream, warmed",
+   "heavy cream"
+  ],
+  "Frosting:",
+  [
+   "2 cups cream cheese, softened",
+   "cream cheese"
+  ],
+  [
+   "1 cup Kerrygold salted butter, softened",
+   "Kerrygold salted butter"
+  ],
+  [
+   "1 tbsp vanilla",
+   "vanilla"
+  ],
+  [
+   "1 tsp toasted milk powder (optional)",
+   "toasted milk powder"
+  ],
+  [
+   "3 to 4 drops fresh lemon juice",
+   "lemon juice"
+  ],
+  [
+   "5 to 7 cups powdered sugar, to taste",
+   "powdered sugar"
+  ],
+  [
+   "About 1/4 tsp fine kosher salt",
+   "fine kosher salt"
+  ]
+ ],
+ "steps": [
+  "Food Prep:",
+  "Soften: Set the softened-butter portions for the filling and frosting, and the cream cheese, out at room temperature.",
+  "Tangzhong: In a small saucepan over medium heat, whisk the tangzhong milk, water and bread flour until it thickens into a smooth, pudding-like paste. Set it aside to cool until lukewarm.",
+  "Melt the dough butter and let it cool slightly.",
+  "Yeast mix: In a large mixing bowl, whisk the warm milk, yeast and sugar. Let it stand until foamy, about 5 minutes.",
+  "Dough: Whisk the cooled tangzhong, melted dough butter, kosher salt, dough vanilla and eggs into the yeast mix.",
+  "Stir in the bread flour a cup at a time, starting with the lower amount, until a shaggy dough forms.",
+  "Knead by hand until smooth and elastic, 20 to 25 minutes. If it still feels too sticky at the 20-minute mark, add more bread flour a little at a time, only as much as you need.",
+  "Proof: Cover the dough in a greased bowl and proof until doubled, about 1.5 hours.",
+  "Cook:",
+  "Rum butter: In a small pan, heat the rum-butter portion until it just starts to sizzle (don't let it color), add the filling rum, let it cook down, then take it off the heat.",
+  "Filling: Mix the softened filling butter, the rum butter, the cinnamon and the light brown sugar into a spreadable paste.",
+  "Sauce: In a small saucepan, simmer the sauce rum until it's reduced to about a spoonful.",
+  "Add the unsalted butter, white sugar, dark brown sugar and the pinch of salt and stir over medium heat until the butter melts and the sugars dissolve. Off the heat, stir in the sauce vanilla and sauce cream.",
+  "Pour the sauce into the baking pan and spread it over the bottom.",
+  "Preheat the oven to 365°F.",
+  "Shape: Turn the dough out onto a floured counter and roll it into a large rectangle. Spread the filling evenly to the edges.",
+  "Roll it up tightly from a long side, cut it into even rolls and set them cut side up on the sauce.",
+  "Skip the second rise: brush the rolls with the warm cream.",
+  "Bake at 365°F until cooked through, about 27 minutes. Start checking at 22 minutes; the time depends on how tall and wide the rolls are.",
+  "Frosting: While the rolls bake, beat the cream cheese until smooth, then add the frosting butter and beat until smooth.",
+  "Beat in the frosting vanilla, the milk powder and the lemon juice.",
+  "Add the powdered sugar a cup at a time, tasting as you go. Stop while it's still soft: it should melt into the hot rolls, not sit stiff on top.",
+  "Beat in the fine kosher salt last, to taste.",
+  "Serve:",
+  "Spread the frosting over the hot rolls and serve warm."
+ ],
+ "notes": "* The source lists ingredients and tips but only part of the method. The mixing, rising, shaping and sauce steps follow the usual method for tangzhong rolls.\n* Assumed: the sugar goes into the yeast mix, the dough butter is melted, the filling is the butter, rum butter, cinnamon and brown sugar mixed into a paste, and the sauce goes in the bottom of the pan under the rolls.\n* Rise time estimated (source gave none).\n* No second rise: the rolls go straight into the oven after the cream.\n* Pan size and number of rolls not given. With 7 1/2 to 8 cups of flour this is a big batch; plan on more than one 9x13 pan and split the sauce between them.\n* Kerrygold salted butter: the creator says it matters.\n* The toasted milk powder can be left out.\n* Prep time estimated (source gave none).\n* Photo is a public-domain stand-in from Wikimedia Commons, not the creator's rolls.\n* The suggestions are borrowed from Scientifically Sweet's cinnamon rolls: https://scientificallysweet.com/best-cinnamon-rolls/",
+ "source": "butterlucknxttime, Threads post, Sep 27",
+ "image": "images/tangzhong-cinnamon-rolls-with-rum-caramel.jpg",
+ "photo_credit": "Wikimedia Commons, Cinamonroll1.jpg (public domain)",
+ "category": [
+  "bread",
+  "dessert",
+  "breakfast"
+ ],
+ "cuisine": [
+  "american"
+ ],
+ "keywords": [
+  "cinnamon rolls",
+  "tangzhong",
+  "rum",
+  "cream cheese frosting"
+ ],
+ "added": "2026-12-18",
+ "suggestions": [
+  "Consider a short second rise after shaping: cover the rolls and proof 30 minutes to 1 hour, until a fingertip press springs back slowly, before the cream and the oven. They bake taller and lighter.",
+  "Consider stirring about 3 tbsp all-purpose flour into the filling (Scientifically Sweet's ratio, scaled to this filling). It thickens the paste so it spreads without tearing and doesn't leak out during baking.",
+  "Consider baking by temperature instead of the clock: the centers are done at about 195 to 200°F on an instant-read thermometer.",
+  "Consider making them ahead: shape, cover tightly and refrigerate in the pan overnight. In the morning, let them come to room temperature and proof, then bake."
+ ]
 }
