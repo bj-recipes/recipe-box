@@ -4,6 +4,8 @@ Each recipe spec uses the pestle-recipe-import shape, plus "added" (YYYY-MM-DD) 
 "image": a repo path such as "images/<slug>.jpg" (the dish photo), "photo_stand_in": true (a photo found online,
 not from the source: credit shown as plain text), and "photo_credit" when the
 photo comes from the source (shown under the photo, linked to the source if it is a URL).
+Optional "source_files": list of repo paths under sources/ (PDFs, photos or screenshots of the original
+recipe), copied next to the page and linked from it as the original source.
 Optional "plan_ahead": list of waits to start early, shown in a box under the description.
 Outputs, at the repo root:
   <KEY>/index.html                 list of all recipes
@@ -185,6 +187,15 @@ def recipe_page(r, url, pestle_name):
         b.append('<div class="wprm-recipe-notes-container tasty-recipes-notes">'
                  '<h2 class="wprm-recipe-header wprm-recipe-notes-header">Notes</h2>'
                  '<div class="wprm-recipe-notes tasty-recipes-notes-body notes">' + notes_html(paras) + "</div></div>")
+    if r.get("source_files"):
+        links = []
+        imgs = [f for f in r["source_files"] if not f.lower().endswith(".pdf")]
+        for f in r["source_files"]:
+            base = os.path.basename(f)
+            if f.lower().endswith(".pdf"): lab = "PDF"
+            else: lab = f"page {imgs.index(f) + 1}" if len(imgs) > 1 else "photo"
+            links.append(f'<a href="src/{e(base)}">{lab}</a>')
+        b.append('<p class="small">Original source: ' + " · ".join(links) + "</p>")
     foot = []
     if r.get("added"): foot.append(f'Added {e(r["added"])}')
     foot.append(f'<a href="{e(pestle_name)}" download>Pestle file for the Mac app</a>')
@@ -221,6 +232,10 @@ def main():
                 ext = os.path.splitext(src)[1].lower() or ".jpg"
                 shutil.copyfile(src, f"{d}/photo{ext}")
             r["_img"] = f"{SITE}/r/{r['_slug']}/photo{ext}"
+        if r.get("source_files"):   # the original pages, linked from the recipe page
+            os.makedirs(f"{d}/src", exist_ok=True)
+            for f in r["source_files"]:
+                shutil.copyfile(f, f"{d}/src/{os.path.basename(f)}")
         pname = re.sub(r"[^A-Za-z0-9 ]+", "", r["title"]).strip() + ".pestle"
         open(f"{d}/index.html", "w", encoding="utf-8").write(recipe_page(r, url, pname))
         spec = {k: v for k, v in r.items() if not k.startswith("_")}

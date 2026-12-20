@@ -123,5 +123,9 @@
  "added": "2026-12-20",
  "image": "images/mac-and-cheese-blind-tasting-winner.jpg",
  "photo_credit": "Keith Hanson Jr on Unsplash",
- "photo_stand_in": true
+ "photo_stand_in": true,
+ "source_files": [
+  "sources/mac-and-cheese-blind-tasting-winner-1.jpg",
+  "sources/mac-and-cheese-blind-tasting-winner-2.jpg"
+ ]
 }

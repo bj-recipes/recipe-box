@@ -41,7 +41,8 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
    - `UNIT?`: fl oz outside a drink, quarts that aren't whole, or metric outside baking ingredient lines (see Units).
    - `LINK?`: a step word Pestle will link to an ingredient. If the step means that
      ingredient, leave it; if not, reword (see Ingredient links).
-5. **Publish to the Recipe Box** (details below): add the spec (and photo, if any) to the repo,
+5. **Publish to the Recipe Box** (details below): add the spec (and photo and source files, if
+   any) to the repo,
    run `build.py`, commit and push. Reply with the recipe's link so the user can long-press it,
    tap Share, then Pestle. Send the `.pestle` file only if asked: it imports only in the
    **Pestle Mac app** (the iPhone app sends every opened file to its Paprika importer and fails
@@ -69,7 +70,7 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
   (`note_blocks`), so both import paths get the same notes. Don't change that markup without
   re-testing an import on the phone.
 - **Auto-rebuild:** `.github/workflows/build.yml` runs `build.py` and commits the result whenever
-  `recipes/`, `images/` or the scripts change, so the users can add or edit recipes and photos
+  `recipes/`, `images/`, `sources/` or the scripts change, so the users can add or edit recipes and photos
   from the GitHub app. The repo uses SHA-256 objects: `actions/checkout` can't read it, so the
   workflow clones with plain `git clone`. If a rebuild fails, check the Actions runs with
   `gh api repos/bj-recipes/recipe-box/actions/runs`.
@@ -109,9 +110,17 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
     the spec.
   - This is the two users' private household recipe box: unlisted, not indexed, not commercial.
     They have chosen to include credited source and stand-in photos for their own reference and
-    take down any photo its owner asks them to (remove the image file and its `image`,
-    `photo_credit` and `photo_stand_in` fields, then rebuild). Add the photo without
+    take down any photo or source file its owner asks them to (remove the file and its `image`,
+    `photo_credit`, `photo_stand_in` or `source_files` entry, then rebuild). Add the photo without
     asking again.
+- **Source files:** when the users send pictures or documents of a recipe (screenshots, photos
+  of cookbook pages, PDFs), keep the originals with the recipe: save them in `sources/` as
+  `<slug>.pdf`, or `<slug>-1.jpg`, `<slug>-2.jpg` in page order, and list them in the spec's
+  `"source_files"`. `build.py` copies them next to the page and links them under the notes
+  ("Original source: PDF" or "page 1 · page 2"). First crop out anything personal: the user's
+  own profile picture, comment boxes, status bars and other people's comments; keep only the
+  recipe. A recipe from a link or pasted text gets none. A dish photo cropped from a source file
+  still goes in `images/` as usual.
 - **Feed icon:** `icon.png` at the repo root (512 px), copied into the site by `build.py` and
   named in the feed's `<image>` and as the pages' favicon. Pestle refreshes it only when the
   feed is removed and added again.
@@ -349,6 +358,8 @@ them. Warn about them up front:
 - photo_credit (Recipe Box only): where the photo is from, when it isn't the users' own.
 - photo_stand_in (Recipe Box only): true for a photo found online rather than from the source;
   its credit shows as plain text.
+- source_files (Recipe Box only): repo paths of the original pictures or documents the users
+  sent, under `sources/`; the page links them.
 
 ## make_pestle.py
 Write this file into the working directory if it isn't there. In the Recipe Box repo, use the

@@ -2,7 +2,7 @@ name: Build site
 on:
   push:
     branches: [main]
-    paths: ["recipes/**", "images/**", "build.py", "make_pestle.py", ".github/workflows/build.yml"]
+    paths: ["recipes/**", "images/**", "sources/**", "build.py", "make_pestle.py", ".github/workflows/build.yml"]
   workflow_dispatch:
 permissions:
   contents: write
