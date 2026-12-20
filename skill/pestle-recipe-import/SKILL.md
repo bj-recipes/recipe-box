@@ -31,7 +31,8 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
    script into `make_pestle.py`), commit and push before going on.
 2. **Read the source.** Cookbook photo, screenshot, pasted text or URL (fetch it). Read every
    page; a recipe can span several. If a line is cut off or unreadable, or the recipe points to
-   another page ("see page 12"), ask. Never guess an amount.
+   another page ("see page 12"), ask. When the source simply gives no amount for an ingredient
+   that needs one (a video, a caption, "add the broth"), estimate it (see Estimated amounts).
 3. **Write a spec JSON per recipe** in the house style (shape below).
 4. **Build and check:** `python3 -I make_pestle.py spec.json "out/<Recipe Name>.pestle"`
    (or run `build.py` in the Recipe Box repo, which does the same for every recipe).
@@ -205,6 +206,13 @@ Follow it for every recipe.
 - Cans and packages as "1 (14-oz) can crushed tomatoes", not "One (...)".
 - If an amount appears only in the steps (often water), add it as an ingredient line.
 - Order the list to match the order of first use, within each group.
+- **Estimated amounts:** when the source gives no amount for an ingredient that needs one,
+  estimate it from standard ratios for that kind of dish (look up a comparable recipe if
+  unsure) and mark the line with "(est)" right after the item, before any comma:
+  "1 tsp kosher salt (est)", "3 1/2 cups chicken broth (est), plus more as needed". Lines the
+  source leaves open on purpose ("to taste", "for dusting", "as needed for coverage") stay as
+  they are. End the notes with "* Claude provided estimates where amounts were not available
+  (marked "est")." Never estimate a line that is cut off or unreadable: ask instead.
 - Keep a second amount the source gives in brackets: "6 cloves garlic, minced (about 2 tbsp)",
   "2 medium onions, chopped (2 cups)".
 - Put qualifiers that a step word could collide with after a comma, so they aren't part of the

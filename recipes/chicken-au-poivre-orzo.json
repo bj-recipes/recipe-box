@@ -7,20 +7,56 @@
  "total": 45,
  "ingredients": [
   "Chicken:",
-  ["2 large boneless, skinless chicken breasts (about 1 1/2 lb)", "chicken breasts"],
-  ["1 tsp kosher salt", "kosher salt"],
-  ["2 tbsp olive oil", "olive oil"],
+  [
+   "2 large chicken breasts (est), boneless and skinless (about 1 1/2 lb)",
+   "chicken breasts"
+  ],
+  [
+   "1 tsp kosher salt (est)",
+   "kosher salt"
+  ],
+  [
+   "2 tbsp olive oil (est)",
+   "olive oil"
+  ],
   "Orzo:",
-  ["2 tbsp unsalted butter", "unsalted butter"],
-  ["1 large shallot, minced (about 1/3 cup)", "shallot"],
-  ["3 cloves garlic, minced", "garlic"],
-  ["1 tbsp black pepper, coarsely ground", "black pepper"],
-  ["1 1/2 cups orzo", "orzo"],
-  ["3 1/2 cups chicken broth, plus more as needed", "chicken broth"],
-  ["1/2 cup heavy cream", "heavy cream"],
-  ["1 tbsp Dijon mustard", "Dijon mustard"],
+  [
+   "2 tbsp unsalted butter (est)",
+   "unsalted butter"
+  ],
+  [
+   "1 large shallot (est), minced (about 1/3 cup)",
+   "shallot"
+  ],
+  [
+   "3 cloves garlic (est), minced",
+   "garlic"
+  ],
+  [
+   "1 tbsp black pepper (est), coarsely ground",
+   "black pepper"
+  ],
+  [
+   "1 1/2 cups orzo (est)",
+   "orzo"
+  ],
+  [
+   "3 1/2 cups chicken broth (est), plus more as needed",
+   "chicken broth"
+  ],
+  [
+   "1/2 cup heavy cream (est)",
+   "heavy cream"
+  ],
+  [
+   "1 tbsp Dijon mustard (est)",
+   "Dijon mustard"
+  ],
   "To serve:",
-  ["2 tbsp chives, chopped", "chives"]
+  [
+   "2 tbsp chives (est), chopped",
+   "chives"
+  ]
  ],
  "steps": [
   "Food Prep:",
@@ -38,13 +74,26 @@
   "Serve:",
   "Slice the chicken and lay it over the orzo, spooning some of the creamy sauce over the top. Scatter with the chives and more pepper."
  ],
- "notes": "* The video gave no amounts. Every amount here is an estimate from standard one-pan chicken and orzo ratios: about 1 cup of orzo to 2 1/3 cups of broth, simmered 10 to 12 minutes. Adjust to taste.\n* Times are estimated (the source gave none); the video calls it a 30-minute meal.\n* Grind the pepper coarse: a fine grind makes the dish harsh and dusty.\n* The full written recipe is sent by the creator on request (comment \"cozy\" on the video).",
+ "notes": "* The video gave no amounts; they follow standard one-pan chicken and orzo ratios (about 1 cup orzo to 2 1/3 cups broth). Adjust to taste.\n* Times are estimated (the source gave none); the video calls it a 30-minute meal.\n* Grind the pepper coarse: a fine grind makes the dish harsh and dusty.\n* The full written recipe is sent by the creator on request (comment \"cozy\" on the video).\n* Claude provided estimates where amounts were not available (marked \"est\").",
  "source": "A Cozy Kitchen (@acozykitchen), video",
  "image": "images/chicken-au-poivre-orzo.jpg",
  "photo_credit": "A Cozy Kitchen",
- "source_files": ["sources/chicken-au-poivre-orzo.mp4"],
- "category": ["main course", "dinner"],
- "cuisine": ["french", "american"],
- "keywords": ["one pan", "weeknight", "orzo", "chicken"],
+ "source_files": [
+  "sources/chicken-au-poivre-orzo.mp4"
+ ],
+ "category": [
+  "main course",
+  "dinner"
+ ],
+ "cuisine": [
+  "french",
+  "american"
+ ],
+ "keywords": [
+  "one pan",
+  "weeknight",
+  "orzo",
+  "chicken"
+ ],
  "added": "2026-12-20"
 }
