@@ -117,7 +117,12 @@ a new device or account, ask for a fresh export from the Pestle Mac app and upda
   of cookbook pages, PDFs), keep the originals with the recipe: save them in `sources/` as
   `<slug>.pdf`, or `<slug>-1.jpg`, `<slug>-2.jpg` in page order, and list them in the spec's
   `"source_files"`. `build.py` copies them next to the page and links them under the notes
-  ("Original source: PDF" or "page 1 · page 2"). First crop out anything personal: the user's
+  ("Original source: PDF" or "page 1 · page 2"). Screen recordings and other videos are kept
+  too, re-encoded small (`ffmpeg -c:v libx264 -preset veryfast -crf 28 -c:a aac -b:a 64k
+  -movflags +faststart sources/<slug>.mp4`) and linked as "video". For a video, read the
+  frames (one per second on a contact sheet) and transcribe the audio (faster-whisper
+  `small.en`, passing the audio as a numpy array); take the dish photo from the clearest
+  frame of the finished dish. First crop out anything personal: the user's
   own profile picture, comment boxes, status bars and other people's comments; keep only the
   recipe. A recipe from a link or pasted text gets none. A dish photo cropped from a source file
   still goes in `images/` as usual.

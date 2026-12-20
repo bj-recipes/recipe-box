@@ -189,10 +189,12 @@ def recipe_page(r, url, pestle_name):
                  '<div class="wprm-recipe-notes tasty-recipes-notes-body notes">' + notes_html(paras) + "</div></div>")
     if r.get("source_files"):
         links = []
-        imgs = [f for f in r["source_files"] if not f.lower().endswith(".pdf")]
+        vids = (".mp4", ".mov", ".m4v")
+        imgs = [f for f in r["source_files"] if not f.lower().endswith((".pdf",) + vids)]
         for f in r["source_files"]:
             base = os.path.basename(f)
             if f.lower().endswith(".pdf"): lab = "PDF"
+            elif f.lower().endswith(vids): lab = "video"
             else: lab = f"page {imgs.index(f) + 1}" if len(imgs) > 1 else "photo"
             links.append(f'<a href="src/{e(base)}">{lab}</a>')
         b.append('<p class="small">Original source: ' + " · ".join(links) + "</p>")
