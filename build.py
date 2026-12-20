@@ -199,7 +199,7 @@ def recipe_page(r, url, pestle_name):
             links.append(f'<a href="src/{e(base)}">{lab}</a>')
         b.append('<p class="small">Original source: ' + " · ".join(links) + "</p>")
     foot = []
-    if r.get("added"): foot.append(f'Added {e(r["added"])}')
+    if r.get("added"): foot.append(f'Added {e(r["added"])}' + (f' by {e(r["added_by"])}' if r.get("added_by") else ""))
     foot.append(f'<a href="{e(pestle_name)}" download>Pestle file for the Mac app</a>')
     b.append('<p class="small">' + " · ".join(foot) + "</p>")
     return page(r["title"], "\n".join(b), f'<script type="application/ld+json">\n{jsonld(r, url)}\n</script>\n', r.get("_img"))

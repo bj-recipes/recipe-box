@@ -393,6 +393,10 @@ with its URL). Either source's dish photo counts as a source photo, so it replac
   and cocktails (the unit check reads it). Don't invent cook times the source lacks.
 - suggestions: optional list of technique tips; healthy_tips: optional list of healthy swaps
   (see Claude's suggestions).
+- added_by (Recipe Box only): who added the recipe, "Jensen" or "Brandon". It shows after the
+  source in the notes ("Added by Jensen") and in the page footer next to the date. In Jensen's
+  sessions it's Jensen unless he says the recipe is from Brandon; if a session's user is unclear,
+  ask. This is the one name the users chose to show on the site.
 - image (Recipe Box only): repo path of the dish photo, `images/<file>`.
 - photo_credit (Recipe Box only): where the photo is from, when it isn't the users' own.
 - photo_stand_in (Recipe Box only): true for a photo found online rather than from the source;
@@ -508,7 +512,7 @@ def added(r):   # Pestle date from the spec's "added" (YYYY-MM-DD), so rebuilds 
     except (KeyError, ValueError): return time.time() - APPLE_EPOCH
 
 def note_blocks(r):
-    """Notes as (heading, [items]) blocks: Plan ahead, the tips, Claude's suggestions, healthy tips, then Source. Shared with build.py."""
+    """Notes as (heading, [items]) blocks: Plan ahead, the tips, Claude's suggestions, healthy tips, Source, Added by. Shared with build.py."""
     tips, plan = [], r.get("plan_ahead") or []
     for blk in r.get("notes", "").strip().split("\n\n"):
         lines = [ln.strip() for ln in blk.split("\n") if ln.strip()]
@@ -523,6 +527,7 @@ def note_blocks(r):
     ht = r.get("healthy_tips") or []
     if ht: out.append(("Healthy tips:" if len(ht) > 1 else "Healthy tip:", ht))
     if r.get("source"): out.append(("Source: " + r["source"], []))
+    if r.get("added_by"): out.append(("Added by " + r["added_by"], []))
     return out
 
 def note_text(r):   # one note per paragraph, "• " bullets, Source last
