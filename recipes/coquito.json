@@ -79,7 +79,7 @@
   "Chill: Pour into a glass bottle or jar and refrigerate for at least 2 hours so the flavors develop.",
   "Shake well and serve cold, sprinkled with cinnamon if you like."
  ],
- "notes": "Plan ahead:\n* Cool the spiced tea completely, about 30 minutes.\n* Refrigerate the coquito, at least 2 hours.\n\n* Prep and cooling times estimated (source gave none).\n* Keeps up to a month in the fridge and gets smoother and stronger-tasting the longer it sits.\n* Alcohol-free version: same steps, leave out the rum.\n* Leftover spiced tea keeps about a week in the fridge (handy for the Pumpkin Spice Coquito on p. 170).",
+ "notes": "Plan ahead:\n* Cool the spiced tea completely, about 30 minutes.\n* Refrigerate the coquito, at least 2 hours.\n\n* Prep and cooling times estimated (source gave none).\n* Keeps up to a month in the fridge and gets smoother and stronger-tasting the longer it sits.\n* Alcohol-free version: same steps, leave out the rum.\n* Leftover spiced tea keeps about a week in the fridge (handy for the Pumpkin Spice Coquito on p. 170).\n* Photo is a stand-in found online (the source had none).",
  "source": "Cooking con Omi, p. 169",
  "category": [
   "drinks"
@@ -93,5 +93,8 @@
   "coconut",
   "make-ahead"
  ],
- "added": "2026-12-10"
+ "added": "2026-12-10",
+ "image": "images/coquito.jpg",
+ "photo_credit": "Maria Moledo on Unsplash",
+ "photo_stand_in": true
 }

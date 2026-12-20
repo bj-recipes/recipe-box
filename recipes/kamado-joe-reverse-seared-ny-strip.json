@@ -33,7 +33,7 @@
   "Rest the steaks 5 minutes.",
   "Shut down: Close both vents and unplug the Billows. The leftover lump can be reused next cook."
  ],
- "notes": "Plan ahead:\n* Light the kamado and let it stabilize at 375°F, 15 to 30 minutes.\n\n* Times estimated from the source's ranges; cook time depends a lot on steak thickness, so go by the probes, not the clock.\n* Gear: full-size Kamado Joe with the Divide & Conquer rack and 2 half-moon deflectors, lump charcoal, ThermoWorks Billows with the kamado mounting plate and its 12V adapter (the Gateway's 5V adapter can't run it), RFX Gateway with its Pro-Series air probe, RFX MEAT probes.\n* The Billows won't run unless the air probe is plugged into the Gateway's probe port.\n* In fan mode the Gateway fixes the high and low alarms at 25°F either side of the set temperature. You can't change them, so expect alarms when you ramp up for the sear.\n* Always burp the lid (crack it an inch for a few seconds) before opening a hot kamado, to avoid flashback.\n* For more edge-to-edge pink, run the indirect side at 225 to 275°F instead of 375°F. It takes longer, so go by the probes.\n* Pull temperatures (they rise only a few degrees resting after a reverse sear): rare 118 to 120°F, medium-rare 125 to 128°F, medium 133 to 135°F.",
+ "notes": "Plan ahead:\n* Light the kamado and let it stabilize at 375°F, 15 to 30 minutes.\n\n* Times estimated from the source's ranges; cook time depends a lot on steak thickness, so go by the probes, not the clock.\n* Gear: full-size Kamado Joe with the Divide & Conquer rack and 2 half-moon deflectors, lump charcoal, ThermoWorks Billows with the kamado mounting plate and its 12V adapter (the Gateway's 5V adapter can't run it), RFX Gateway with its Pro-Series air probe, RFX MEAT probes.\n* The Billows won't run unless the air probe is plugged into the Gateway's probe port.\n* In fan mode the Gateway fixes the high and low alarms at 25°F either side of the set temperature. You can't change them, so expect alarms when you ramp up for the sear.\n* Always burp the lid (crack it an inch for a few seconds) before opening a hot kamado, to avoid flashback.\n* For more edge-to-edge pink, run the indirect side at 225 to 275°F instead of 375°F. It takes longer, so go by the probes.\n* Pull temperatures (they rise only a few degrees resting after a reverse sear): rare 118 to 120°F, medium-rare 125 to 128°F, medium 133 to 135°F.\n* Photo is a stand-in found online (the source had none).",
  "source": "Claude chat, Kamado Joe steak night (Nov 1, 2026)",
  "category": [
   "dinner",
@@ -51,5 +51,8 @@
   "rfx",
   "two-zone"
  ],
- "added": "2026-12-10"
+ "added": "2026-12-10",
+ "image": "images/kamado-joe-reverse-seared-ny-strip.jpg",
+ "photo_credit": "Bao Menglong on Unsplash",
+ "photo_stand_in": true
 }

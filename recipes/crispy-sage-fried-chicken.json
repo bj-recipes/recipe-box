@@ -107,7 +107,7 @@
   "Move the chicken to the wire rack and season it generously all over with the herb seasoning. Rest at least 5 minutes and up to 1 hour.",
   "Crumble the fried sage over the top and finely grate the lemon zest over it. Cut the lemons into wedges and tuck them alongside."
  ],
- "notes": "Plan ahead:\n* Brine the chicken in the fridge, at least 24 hours and up to 36 hours.\n\n* Prep time estimated; the source said 15 min.\n* Oil temperature: let it climb back to 325°F on its own as the chicken cooks. It should be up to 300°F after 10 minutes; if not, raise the heat. Once it's back at 325°F, lower the heat to hold it there, and drop the burner to low between batches, since an empty pot of oil climbs fast.\n* If the oil is managed well, crust color and cook time are good doneness signs without a probe thermometer.\n* Italian 00 flour makes the crust extra crisp and less greasy.\n* Room-temperature fried chicken is great, so the rest can stretch to an hour.",
+ "notes": "Plan ahead:\n* Brine the chicken in the fridge, at least 24 hours and up to 36 hours.\n\n* Prep time estimated; the source said 15 min.\n* Oil temperature: let it climb back to 325°F on its own as the chicken cooks. It should be up to 300°F after 10 minutes; if not, raise the heat. Once it's back at 325°F, lower the heat to hold it there, and drop the burner to low between batches, since an empty pot of oil climbs fast.\n* If the oil is managed well, crust color and cook time are good doneness signs without a probe thermometer.\n* Italian 00 flour makes the crust extra crisp and less greasy.\n* Room-temperature fried chicken is great, so the rest can stretch to an hour.\n* Photo is a stand-in found online (the source's photo couldn't be downloaded); it shows fried chicken without the sage.",
  "source": "https://cooking.nytimes.com/recipes/1026010-crispy-sage-fried-chicken",
  "category": [
   "main course",
@@ -125,5 +125,8 @@
   "plan-ahead",
   "project"
  ],
- "added": "2026-12-10"
+ "added": "2026-12-10",
+ "image": "images/crispy-sage-fried-chicken.jpg",
+ "photo_credit": "Gabe Pierce on Unsplash",
+ "photo_stand_in": true
 }

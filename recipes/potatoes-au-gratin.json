@@ -44,7 +44,7 @@
   "Turn the oven down to 300°F and bake until the potatoes are fork-tender and the top is nicely browned, about 8 minutes more.",
   "Top with the cheese and return to the oven until melted and golden, 3 to 5 minutes. Sprinkle with nutmeg, if using, and serve."
  ],
- "notes": "* Prep time estimated (source gave none).\n* Cook time worked out from the source's step times and its 50-minute total.\n* Use Yukon Golds or russets, not a mix: they cook at different rates.\n* Season every layer as you go; potatoes need plenty of salt and pepper.\n* Easy to change up: add leeks, onions, garlic or more cheese between the layers, or fresh or dried herbs.",
+ "notes": "* Prep time estimated (source gave none).\n* Cook time worked out from the source's step times and its 50-minute total.\n* Use Yukon Golds or russets, not a mix: they cook at different rates.\n* Season every layer as you go; potatoes need plenty of salt and pepper.\n* Easy to change up: add leeks, onions, garlic or more cheese between the layers, or fresh or dried herbs.\n* Photo is a stand-in found online (the source's photo couldn't be downloaded).",
  "source": "https://cooking.nytimes.com/recipes/12831-potatoes-au-gratin",
  "category": [
   "side"
@@ -59,5 +59,8 @@
   "christmas",
   "vegetarian"
  ],
- "added": "2026-12-10"
+ "added": "2026-12-10",
+ "image": "images/potatoes-au-gratin.jpg",
+ "photo_credit": "Some Tale on Unsplash",
+ "photo_stand_in": true
 }

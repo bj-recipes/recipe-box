@@ -82,7 +82,7 @@
   "Brush the hot tops with melted butter right away. Separate the loaves and wrap each one in a large sheet of parchment or white butcher paper, twisting the ends shut.",
   "Rest: Let the wrapped loaves rest 15 minutes so the trapped steam softens the crust, then tear by hand."
  ],
- "notes": "Plan ahead:\n* Take the egg yolk out to come to room temperature, about 30 minutes.\n* Cool the tangzhong to room temperature, about 30 minutes.\n* Proof the dough the first time, 1 to 1.25 hours.\n* Proof the shaped loaves, 45 to 60 minutes.\n* Rest the baked loaves wrapped in paper, 15 minutes.\n\n* Prep, cooling and total times estimated (source gave none).\n* Converted from grams: flour, milk, sugar, lard.\n* The heavy rolling and folding (the sobao) is what gives the bread its dense, tight crumb, so don't skip any rounds.\n* Source unknown.",
+ "notes": "Plan ahead:\n* Take the egg yolk out to come to room temperature, about 30 minutes.\n* Cool the tangzhong to room temperature, about 30 minutes.\n* Proof the dough the first time, 1 to 1.25 hours.\n* Proof the shaped loaves, 45 to 60 minutes.\n* Rest the baked loaves wrapped in paper, 15 minutes.\n\n* Prep, cooling and total times estimated (source gave none).\n* Converted from grams: flour, milk, sugar, lard.\n* The heavy rolling and folding (the sobao) is what gives the bread its dense, tight crumb, so don't skip any rounds.\n* Source unknown.\n* Photo is a stand-in found online (the source had none); it shows a soft white sandwich loaf, close to sobao.",
  "category": [
   "bread"
  ],
@@ -95,5 +95,8 @@
   "lard",
   "tangzhong"
  ],
- "added": "2026-12-10"
+ "added": "2026-12-10",
+ "image": "images/sobao.jpg",
+ "photo_credit": "Charles Chen on Unsplash",
+ "photo_stand_in": true
 }

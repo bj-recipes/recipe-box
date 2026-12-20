@@ -31,7 +31,7 @@
   "Seat the plunger until the rubber seal just touches the water. At 1 minute, press down gently over about 45 seconds, stopping when you hear air hiss.",
   "Drink it straight, without topping it off with hot water. Compost the filter and puck."
  ],
- "notes": "* Prep time estimated (source gave none).\n* Sightglass uses 5/8 oz coffee and about 7 1/2 fl oz water (the 3 mark). Weigh the coffee if you can; 3 level tbsp is the no-scale stand-in.\n* Updated Dec 12 to match the current guide: 1-minute steep, then a 45-second press; grind a little finer than medium.\n* The AeroPress scoop holds roughly 2 level tbsp, depending on grind and scooping, so tablespoons are the steadier no-scale measure.\n* A tablespoon of coffee is loose either way: grind and scoop pressure swing it by about 30%. If the cup tastes different morning to morning, that's why.\n* Don't let it sit on the mug unpressed: water drips through the filter the whole time. If you need to wait, seat the plunger half an inch in to seal it.\n* Dial in: too strong, use 1/2 oz (about 2 1/2 tbsp); too weak, 3/4 oz (about 3 1/2 tbsp). Sour or thin, grind finer. Bitter, let the water rest longer and press slower.",
+ "notes": "* Prep time estimated (source gave none).\n* Sightglass uses 5/8 oz coffee and about 7 1/2 fl oz water (the 3 mark). Weigh the coffee if you can; 3 level tbsp is the no-scale stand-in.\n* Updated Dec 12 to match the current guide: 1-minute steep, then a 45-second press; grind a little finer than medium.\n* The AeroPress scoop holds roughly 2 level tbsp, depending on grind and scooping, so tablespoons are the steadier no-scale measure.\n* A tablespoon of coffee is loose either way: grind and scoop pressure swing it by about 30%. If the cup tastes different morning to morning, that's why.\n* Don't let it sit on the mug unpressed: water drips through the filter the whole time. If you need to wait, seat the plunger half an inch in to seal it.\n* Dial in: too strong, use 1/2 oz (about 2 1/2 tbsp); too weak, 3/4 oz (about 3 1/2 tbsp). Sour or thin, grind finer. Bitter, let the water rest longer and press slower.\n* Photo is a stand-in found online (the source had none); it shows an AeroPress mid-press, not this exact brew.",
  "source": "https://sightglasscoffee.com/pages/sightglass-brewing-guides-aeropress",
  "category": [
   "drinks"
@@ -42,5 +42,8 @@
   "aeropress",
   "morning"
  ],
- "added": "2026-12-10"
+ "added": "2026-12-10",
+ "image": "images/aeropress-coffee.jpg",
+ "photo_credit": "Onur Kaya on Unsplash",
+ "photo_stand_in": true
 }

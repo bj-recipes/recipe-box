@@ -58,7 +58,7 @@
   "With the machine running, add the tahini mix in a steady stream and process until smooth and creamy, about 15 seconds, scraping down the bowl as needed.",
   "Rest: Transfer to a serving bowl, cover with plastic wrap and let rest at room temperature until the flavors meld, about 30 minutes. Drizzle with oil before serving."
  ],
- "notes": "Plan ahead:\n* Let the finished hummus sit at room temperature, about 30 minutes.\n\n* Prep time estimated (source gave none).\n* Keeps up to 5 days in the fridge. If it stiffens, loosen it with a tablespoon of warm water before serving.\n* Source unknown.",
+ "notes": "Plan ahead:\n* Let the finished hummus sit at room temperature, about 30 minutes.\n\n* Prep time estimated (source gave none).\n* Keeps up to 5 days in the fridge. If it stiffens, loosen it with a tablespoon of warm water before serving.\n* Source unknown.\n* Photo is a stand-in found online (the source had none).",
  "category": [
   "dip",
   "snack"
@@ -72,5 +72,8 @@
   "tahini",
   "food processor"
  ],
- "added": "2026-12-10"
+ "added": "2026-12-10",
+ "image": "images/classic-hummus.jpg",
+ "photo_credit": "Ludovic Avice on Unsplash",
+ "photo_stand_in": true
 }

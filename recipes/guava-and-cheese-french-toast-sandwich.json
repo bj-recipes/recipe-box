@@ -98,7 +98,7 @@
   "Serve:",
   "Drizzle each sandwich with the icing and the remaining guava sauce."
  ],
- "notes": "Plan ahead:\n* Take the cream cheese out to soften, about 30 minutes.\n\n* Prep and softening times estimated (source gave none).\n* Cook time worked out from the book's step times.\n* Each sandwich takes about 1 tbsp filling and 1/2 tbsp guava sauce.\n* Leftover cream cheese filling keeps 3 to 4 days in the fridge.",
+ "notes": "Plan ahead:\n* Take the cream cheese out to soften, about 30 minutes.\n\n* Prep and softening times estimated (source gave none).\n* Cook time worked out from the book's step times.\n* Each sandwich takes about 1 tbsp filling and 1/2 tbsp guava sauce.\n* Leftover cream cheese filling keeps 3 to 4 days in the fridge.\n* Photo is a stand-in found online (the source had none); it shows French toast with fruit jam, not the guava-and-cheese sandwich.",
  "source": "Cooking con Omi, p. 62",
  "category": [
   "breakfast"
@@ -111,5 +111,8 @@
   "french toast",
   "brunch"
  ],
- "added": "2026-12-10"
+ "added": "2026-12-10",
+ "image": "images/guava-and-cheese-french-toast-sandwich.jpg",
+ "photo_credit": "Vicky Ng on Unsplash",
+ "photo_stand_in": true
 }
