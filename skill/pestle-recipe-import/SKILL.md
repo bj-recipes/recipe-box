@@ -361,8 +361,10 @@ them. Warn about them up front:
 Add `"suggestions"` only when you know a change that would make the dish significantly better;
 many recipes need none, so leave the field out rather than pad it. One short line each, at most
 two or three, shown after the notes under "Claude's suggestions:".
-- "Consider ...": a technique or step that clearly improves the result (resting, dry-brining,
-  separating, chilling, warming, a classic finishing touch). Skip anything that only nudges it.
+- Technique tips: a step that clearly improves the result (resting, dry-brining, separating,
+  chilling, warming, a classic finishing touch), written as a plain, natural sentence ("Salt the
+  steaks the night before..."). Don't start them all with "Consider" or any other stock word.
+  Skip anything that only nudges the result.
 - "Healthy tip: ...": only for everyday dishes (chili, soups, weeknight pastas and skillets), a
   swap that keeps a similar flavor and texture but makes the dish fit a weeknight rotation, such
   as 93/7 lean ground beef or half ground turkey, milk for cream where the dish already has body,
@@ -380,7 +382,7 @@ two or three, shown after the notes under "Claude's suggestions:".
 - servings: a number as text ("4"). Non-serving yields ("1 quart") go in the description.
 - category, cuisine, keywords: short lowercase tags. Use "drinks" as the category for drinks
   and cocktails (the unit check reads it). Don't invent cook times the source lacks.
-- suggestions: optional list of "Consider ..." and "Healthy tip: ..." lines (see Claude's
+- suggestions: optional list of technique tips and "Healthy tip: ..." lines (see Claude's
   suggestions).
 - image (Recipe Box only): repo path of the dish photo, `images/<file>`.
 - photo_credit (Recipe Box only): where the photo is from, when it isn't the users' own.
