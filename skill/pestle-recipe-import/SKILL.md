@@ -395,6 +395,11 @@ with its URL). Either source's dish photo counts as a source photo, so it replac
   (see Claude's suggestions).
 - added_by (Recipe Box only): who added the recipe, "Jensen" or "Brandon". With `added` it
   shows after the source in the notes and in the page footer: "Added by Jensen on Dec 20, 2026".
+  It's whoever's Claude is adding it: Jensen and Brandon each use this skill from their own
+  Claude account, and both commit as "Claude", so git can't tell them apart. Go by the session's
+  user (their name in the profile or memory). Jensen's sessions are Jensen unless he says the
+  recipe is Brandon's, and the same the other way. If a session's user is unclear, ask. These
+  first names are the users' choice to show on the site.
 - modified, modified_by (Recipe Box only): set both whenever you change an existing recipe
   (date as YYYY-MM-DD, and who asked for the change). They show next to the added line:
   "Added by Jensen on Dec 10, 2026 · Modified by Brandon on Dec 22, 2026". Skip them on the day
