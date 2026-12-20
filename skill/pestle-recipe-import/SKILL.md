@@ -401,8 +401,8 @@ with its URL). Either source's dish photo counts as a source photo, so it replac
   recipe is Brandon's, and the same the other way. If a session's user is unclear, ask. These
   first names are the users' choice to show on the site.
 - modified, modified_by (Recipe Box only): set both whenever you change an existing recipe
-  (date as YYYY-MM-DD, and who asked for the change). They show next to the added line:
-  "Added by Jensen on Dec 10, 2026 · Modified by Brandon on Dec 22, 2026". Skip them on the day
+  (date as YYYY-MM-DD, and who asked for the change). They show on their own line under the added line:
+  "Added by Jensen on Dec 10, 2026" then "Modified by Brandon on Dec 22, 2026". Skip them on the day
   a recipe is added. The same session rule applies as for added_by. In Jensen's
   sessions it's Jensen unless he says the recipe is from Brandon; if a session's user is unclear,
   ask. This is the one name the users chose to show on the site.
@@ -536,23 +536,22 @@ def note_blocks(r):
     ht = r.get("healthy_tips") or []
     if ht: out.append(("Healthy tips:" if len(ht) > 1 else "Healthy tip:", ht))
     if r.get("source"): out.append(("Source: " + r["source"], []))
-    who = who_line(r)
-    if who: out.append((who, []))
+    for line in who_lines(r): out.append((line, []))
     return out
 
 def nice_date(d):   # "2026-12-20" -> "Dec 20, 2026"
     try: return time.strftime("%b %d, %Y", time.strptime(d, "%Y-%m-%d")).replace(" 0", " ")
     except (TypeError, ValueError): return d or ""
 
-def who_line(r):
-    """'Added by Jensen on Dec 20, 2026 · Modified by Brandon on Dec 22, 2026'. Shared with build.py."""
+def who_lines(r):
+    """['Added by Jensen on Dec 20, 2026', 'Modified by Brandon on Dec 22, 2026'], one line each. Shared with build.py."""
     parts = []
     if r.get("added_by") or r.get("added"):
         parts.append("Added" + (" by " + r["added_by"] if r.get("added_by") else "")
                      + (" on " + nice_date(r["added"]) if r.get("added") else ""))
     if r.get("modified") and (r.get("modified"), r.get("modified_by")) != (r.get("added"), r.get("added_by")):
         parts.append("Modified" + (" by " + r["modified_by"] if r.get("modified_by") else "") + " on " + nice_date(r["modified"]))
-    return " · ".join(parts)
+    return parts
 
 def note_text(r):   # one note per paragraph, "• " bullets, Source last
     paras = []
