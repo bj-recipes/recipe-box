@@ -1,7 +1,8 @@
 """Build the Recipe Box site from recipes/*.json.
 
 Each recipe spec uses the pestle-recipe-import shape, plus "added" (YYYY-MM-DD) and optional
-"image": a repo path such as "images/<slug>.jpg" (the dish photo), and "photo_credit" when the
+"image": a repo path such as "images/<slug>.jpg" (the dish photo), "photo_url" (the photo's own page, for a
+stand-in found online), and "photo_credit" when the
 photo comes from the source (shown under the photo, linked to the source if it is a URL).
 Optional "plan_ahead": list of waits to start early, shown in a box under the description.
 Outputs, at the repo root:
@@ -145,7 +146,7 @@ def recipe_page(r, url, pestle_name):
     if r.get("_img"):
         b.append(f'<img class="hero" src="{e(r["_img"])}" alt="{e(r["title"])}">')
         if r.get("photo_credit"):
-            cr, src = e(r["photo_credit"]), r.get("source", "")
+            cr, src = e(r["photo_credit"]), r.get("photo_url") or r.get("source", "")
             if src.startswith("http"): cr = f'<a href="{e(src)}">{cr}</a>'
             b.append(f'<p class="credit">Photo: {cr}</p>')
     b.append(f'<h1>{e(r["title"])}</h1>')
