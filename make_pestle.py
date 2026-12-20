@@ -117,8 +117,23 @@ def note_blocks(r):
     ht = r.get("healthy_tips") or []
     if ht: out.append(("Healthy tips:" if len(ht) > 1 else "Healthy tip:", ht))
     if r.get("source"): out.append(("Source: " + r["source"], []))
-    if r.get("added_by"): out.append(("Added by " + r["added_by"], []))
+    who = who_line(r)
+    if who: out.append((who, []))
     return out
+
+def nice_date(d):   # "2026-12-20" -> "Dec 20, 2026"
+    try: return time.strftime("%b %d, %Y", time.strptime(d, "%Y-%m-%d")).replace(" 0", " ")
+    except (TypeError, ValueError): return d or ""
+
+def who_line(r):
+    """'Added by Jensen on Dec 20, 2026 · Modified by Brandon on Dec 22, 2026'. Shared with build.py."""
+    parts = []
+    if r.get("added_by") or r.get("added"):
+        parts.append("Added" + (" by " + r["added_by"] if r.get("added_by") else "")
+                     + (" on " + nice_date(r["added"]) if r.get("added") else ""))
+    if r.get("modified") and (r.get("modified"), r.get("modified_by")) != (r.get("added"), r.get("added_by")):
+        parts.append("Modified" + (" by " + r["modified_by"] if r.get("modified_by") else "") + " on " + nice_date(r["modified"]))
+    return " · ".join(parts)
 
 def note_text(r):   # one note per paragraph, "• " bullets, Source last
     paras = []

@@ -393,8 +393,12 @@ with its URL). Either source's dish photo counts as a source photo, so it replac
   and cocktails (the unit check reads it). Don't invent cook times the source lacks.
 - suggestions: optional list of technique tips; healthy_tips: optional list of healthy swaps
   (see Claude's suggestions).
-- added_by (Recipe Box only): who added the recipe, "Jensen" or "Brandon". It shows after the
-  source in the notes ("Added by Jensen") and in the page footer next to the date. In Jensen's
+- added_by (Recipe Box only): who added the recipe, "Jensen" or "Brandon". With `added` it
+  shows after the source in the notes and in the page footer: "Added by Jensen on Dec 20, 2026".
+- modified, modified_by (Recipe Box only): set both whenever you change an existing recipe
+  (date as YYYY-MM-DD, and who asked for the change). They show next to the added line:
+  "Added by Jensen on Dec 10, 2026 · Modified by Brandon on Dec 22, 2026". Skip them on the day
+  a recipe is added. The same session rule applies as for added_by. In Jensen's
   sessions it's Jensen unless he says the recipe is from Brandon; if a session's user is unclear,
   ask. This is the one name the users chose to show on the site.
 - image (Recipe Box only): repo path of the dish photo, `images/<file>`.
@@ -527,8 +531,23 @@ def note_blocks(r):
     ht = r.get("healthy_tips") or []
     if ht: out.append(("Healthy tips:" if len(ht) > 1 else "Healthy tip:", ht))
     if r.get("source"): out.append(("Source: " + r["source"], []))
-    if r.get("added_by"): out.append(("Added by " + r["added_by"], []))
+    who = who_line(r)
+    if who: out.append((who, []))
     return out
+
+def nice_date(d):   # "2026-12-20" -> "Dec 20, 2026"
+    try: return time.strftime("%b %d, %Y", time.strptime(d, "%Y-%m-%d")).replace(" 0", " ")
+    except (TypeError, ValueError): return d or ""
+
+def who_line(r):
+    """'Added by Jensen on Dec 20, 2026 · Modified by Brandon on Dec 22, 2026'. Shared with build.py."""
+    parts = []
+    if r.get("added_by") or r.get("added"):
+        parts.append("Added" + (" by " + r["added_by"] if r.get("added_by") else "")
+                     + (" on " + nice_date(r["added"]) if r.get("added") else ""))
+    if r.get("modified") and (r.get("modified"), r.get("modified_by")) != (r.get("added"), r.get("added_by")):
+        parts.append("Modified" + (" by " + r["modified_by"] if r.get("modified_by") else "") + " on " + nice_date(r["modified"]))
+    return " · ".join(parts)
 
 def note_text(r):   # one note per paragraph, "• " bullets, Source last
     paras = []

@@ -62,5 +62,7 @@
  "added": "2026-12-10",
  "image": "images/potatoes-au-gratin.jpg",
  "photo_credit": "Some Tale on Unsplash",
- "photo_stand_in": true
+ "photo_stand_in": true,
+ "modified": "2026-12-20",
+ "modified_by": "Jensen"
 }

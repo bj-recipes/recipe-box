@@ -128,5 +128,7 @@
  "added": "2026-12-10",
  "image": "images/crispy-sage-fried-chicken.jpg",
  "photo_credit": "Gabe Pierce on Unsplash",
- "photo_stand_in": true
+ "photo_stand_in": true,
+ "modified": "2026-12-20",
+ "modified_by": "Jensen"
 }

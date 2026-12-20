@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from make_pestle import note_blocks   # notes are written the same way on the page and in the .pestle file
+from make_pestle import note_blocks, who_line, nice_date   # notes are written the same way on the page and in the .pestle file
 
 KEY = "oh8otrqpsp3n"   # unlisted path: the site lives only here
 SITE = f"https://bj-recipes.github.io/recipe-box/{KEY}"
@@ -199,7 +199,8 @@ def recipe_page(r, url, pestle_name):
             links.append(f'<a href="src/{e(base)}">{lab}</a>')
         b.append('<p class="small">Original source: ' + " · ".join(links) + "</p>")
     foot = []
-    if r.get("added"): foot.append(f'Added {e(r["added"])}' + (f' by {e(r["added_by"])}' if r.get("added_by") else ""))
+    if who_line(r): foot.append(e(who_line(r)))
+    elif r.get("added"): foot.append(f'Added {e(nice_date(r["added"]))}')
     foot.append(f'<a href="{e(pestle_name)}" download>Pestle file for the Mac app</a>')
     b.append('<p class="small">' + " · ".join(foot) + "</p>")
     return page(r["title"], "\n".join(b), f'<script type="application/ld+json">\n{jsonld(r, url)}\n</script>\n', r.get("_img"))
