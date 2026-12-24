@@ -2,7 +2,7 @@
  "title": "Salted Honey Parker House Rolls with Tangzhong",
  "image": "images/salted-honey-parker-house-rolls-with-tangzhong.jpg",
  "photo_credit": "A Cozy Kitchen",
- "description": "Start 3.5 hours ahead: soften the butter, then allow for two proofs. Soft, folded pull-apart rolls with a honey dough and a salted honey butter finish; makes 24.",
+ "description": "Start 3.5 hours ahead: soften the butter, then allow for two proofs. Soft, round pull-apart rolls with a honey dough and a salted honey butter finish; makes 24.",
  "plan_ahead": [
   "Soften the dough butter, about 30 minutes.",
   "Cool the tangzhong to lukewarm, about 15 minutes.",
@@ -17,7 +17,7 @@
  "ingredients": [
   "Tangzhong:",
   [
-   "25 g (3 tbsp) all-purpose flour",
+   "25 g (3 tbsp plus 1 tsp) all-purpose flour",
    "all-purpose flour"
   ],
   [
@@ -26,7 +26,7 @@
   ],
   "Dough:",
   [
-   "400 g (3 1/3 cups) all-purpose flour, plus extra for the counter",
+   "400 g (3 1/3 cups) all-purpose flour",
    "all-purpose flour"
   ],
   [
@@ -53,9 +53,9 @@
    "57 g (4 tbsp) unsalted butter, very soft",
    "unsalted butter"
   ],
-  "Folding and tops:",
+  "Tops:",
   [
-   "57 g (4 tbsp) unsalted butter, melted",
+   "28 g (2 tbsp) unsalted butter, melted",
    "unsalted butter"
   ],
   "Salted honey butter:",
@@ -79,18 +79,18 @@
   "Dough: In a stand mixer with the dough hook, mix the tangzhong, dough flour, dough milk, dough honey, egg, yeast and fine sea salt until no dry flour remains. Cover and rest for 15 minutes.",
   "Add the dough butter a piece at a time, then knead until the dough passes the windowpane test, about 8 minutes. It should be soft and a little tacky.",
   "Proof: Press the dough into a lightly greased rectangular container, cover and proof until doubled, about 1 hour.",
-  "Grease a 9-by-13-inch pan. Melt the butter for folding and tops.",
-  "Shape: Halve the dough and roll each half into an 8-by-12-inch rectangle. Brush with some of the melted butter.",
-  "Cut each rectangle into 12 pieces. Fold each so the top covers about two thirds of the bottom, and set in the pan with the lip tucked under and the pieces touching.",
-  "Proof: Cover and proof until puffy, 45 to 60 minutes.",
+  "Grease a 9-by-13-inch pan. Melt the tops butter.",
+  "Divide: Turn the dough out onto an unfloured counter, weigh it and divide it into 24 equal pieces. Keep them covered while you work.",
+  "Shape: Cup your palm over each piece and roll it in tight circles into a taut ball with the seam underneath. Arrange in a 4-by-6 grid in the pan, about 1/2 inch apart.",
+  "Proof: Cover and proof until puffy, 45 to 60 minutes. A floured poke should spring back slowly. Don't wait for the rolls to touch.",
   "Cook:",
   "Heat the oven to 375°F with a rack in the middle.",
-  "Brush the tops with the rest of the folding butter. Bake to 195°F in the center, 14 to 18 minutes, rotating halfway. Tent with foil if the tops darken early.",
+  "Brush the tops with the melted tops butter. Bake to 195°F in the center, 14 to 18 minutes, rotating halfway. Tent with foil if the tops darken early.",
   "Serve:",
   "Salted honey butter: Stir together the finishing butter and the finishing honey.",
   "Brush the hot rolls with the honey butter and sprinkle with the flaky salt. Serve warm."
  ],
- "notes": "* Hybrid: shape and method from Alton Brown's Parker House rolls, honey dough and honey butter from America's Test Kitchen's honey-wheat rolls, with a tangzhong added; salted honey butter amounts and reheating tip from A Cozy Kitchen.\n* Combined version, not yet test-baked: go by the 195°F center temperature.\n* All-purpose flour replaces the whole wheat.\n* Make ahead: cover the shaped rolls and refrigerate up to 24 hours, then leave at room temperature at least 90 minutes before baking.\n* A light-colored pan helps keep the bottoms from over-browning.\n* Prep and total times estimated.\n* Reheat: wrap in foil and warm at 200°F for 10 minutes.",
+ "notes": "* Hybrid: method from Alton Brown's Parker House rolls, honey dough and honey butter from America's Test Kitchen's honey-wheat rolls, with a tangzhong added; salted honey butter amounts and reheating tip from A Cozy Kitchen.\n* Shaped into round balls like Pandan Rolls instead of Alton Brown's fold, so the folding butter is left out. Each roll is about 1 1/4 oz of dough.\n* Combined version, not yet test-baked: go by the 195°F center temperature.\n* All-purpose flour replaces the whole wheat.\n* Make ahead: cover the shaped rolls and refrigerate up to 24 hours, then leave at room temperature at least 90 minutes before baking.\n* A light-colored pan helps keep the bottoms from over-browning.\n* Prep and total times estimated.\n* Reheat: wrap in foil and warm at 200°F for 10 minutes.",
  "source": "https://altonbrown.com/recipes/parker-house-rolls/ and https://www.americastestkitchen.com/recipes/6789-honey-wheat-dinner-rolls and https://www.acozykitchen.com/salted-honey-parker-house-rolls",
  "category": [
   "bread",
@@ -107,5 +107,7 @@
   "make-ahead"
  ],
  "added": "2026-12-23",
- "added_by": "Jensen"
+ "added_by": "Jensen",
+ "modified": "2026-12-24",
+ "modified_by": "Brandon"
 }
